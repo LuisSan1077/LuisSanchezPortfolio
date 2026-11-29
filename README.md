@@ -17,3 +17,8 @@
 ## Built with
 
 A single hand-written HTML page with a 3D ocean scene in three.js, responsive down to phone width, with link-preview tags so it shows a card when shared. Hosted on GitHub Pages.
+
+## Credits and privacy
+
+- three.js r128, self-hosted (MIT, `vendor/THREE-LICENSE.txt`). Icons: Lucide (ISC).
+- All screenshots and photos are my own. No cookies, analytics or third-party requests.
