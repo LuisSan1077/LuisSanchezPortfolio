@@ -11,14 +11,27 @@
 - **How I build products:** discovery and research, strategy and roadmapping, delivery and metrics.
 - **Work history:** product manager and business analyst internships, undergraduate research and a tech fellowship.
 - **Projects and case studies:** [Techno Blockz](https://luissan1077.github.io/TechnoBlockz.github.io/), NLP for social determinants of health, a [review sentiment visualizer](https://github.com/LuisSan1077/Review-Sentiment-analyzer) and recreated published charts.
+- **Portfolio Island:** the Portfolio link sails the hero boat out to a low-poly island. Each of its six landmarks opens a case study. The **List** view shows the same work as plain cards.
 
 <img src="docs/mobile.jpg" alt="Portfolio on a phone" width="260">
 
+![Portfolio Island overview](docs/island.jpg)
+
+![A case study open on the island](docs/island-panel.jpg)
+
+<img src="docs/island-mobile.jpg" alt="Portfolio Island on a phone" width="260">
+
 ## Built with
 
-A single hand-written HTML page with a 3D ocean scene in three.js, responsive down to phone width, with link-preview tags so it shows a card when shared. Hosted on GitHub Pages.
+A hand-written HTML page with a 3D ocean scene in three.js, responsive down to phone width, with link-preview tags so it shows a card when shared. Hosted on GitHub Pages as plain files, with no framework and no build step.
+
+- `index.html`: the whole site, including the list view of the portfolio. Screenshots are WebP files in `img/`, loaded lazily.
+- `js/island.js` and `css/island.css`: Portfolio Island. They load only when Portfolio is opened, with a real progress bar, and draw into the same three.js scene as the hero, so the hero sailboat can sail out to the island and circle it.
+- Case-study text in the island is real HTML, copied at runtime from the list view, so the two views never disagree.
+- Deep links: `#island`, `#build`, `#techno`, `#nlp`, `#senti`, `#charts`, `#harbor` and `#list`.
+- Without WebGL, or when three.js fails to load, the Portfolio link opens the list view. With reduced motion turned on, there are no waves, flights, auto-rotation or pulsing.
 
 ## Credits and privacy
 
-- three.js r128, self-hosted (MIT, `vendor/THREE-LICENSE.txt`). Icons: Lucide (ISC).
+- three.js r128 and its OrbitControls, self-hosted (MIT, `vendor/THREE-LICENSE.txt`). Icons: Lucide (ISC).
 - All screenshots and photos are my own. No cookies, analytics or third-party requests.
