@@ -69,3 +69,13 @@
   .isl-scroll{padding:18px 20px calc(26px + env(safe-area-inset-bottom,0px))}
 }
 @media (prefers-reduced-motion:reduce){.isl-panel.in{animation:none}}
+
+/* ---------- "drag to go around" hint, shown on arrival until the first drag ---------- */
+.isl-orbit-hint{position:absolute;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);pointer-events:none;
+  display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:999px;background:rgba(255,255,255,.94);border:2px solid var(--accent);
+  box-shadow:0 14px 34px -18px rgba(23,68,111,.6);font:700 14px/1.2 var(--sans);color:var(--ink);white-space:nowrap;transition:opacity .4s}
+.isl-orbit-hint.gone{opacity:0}
+.isl-orbit-ico{width:44px;height:22px;flex:none;fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:isl-sway 2.4s ease-in-out infinite}
+@keyframes isl-sway{0%,100%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+@media (max-width:599px){.isl-orbit-hint{bottom:calc(84px + env(safe-area-inset-bottom,0px));font-size:13px;padding:10px 16px}}
+@media (prefers-reduced-motion:reduce){.isl-orbit-ico{animation:none}.isl-orbit-hint{transition:none}}

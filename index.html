@@ -315,9 +315,8 @@ body.island-mode footer,body.island-mode .progress{display:none}
 .isl-fill{height:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);transition:transform .2s}
 .isl-dock{position:absolute;left:calc(18px + env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));pointer-events:auto;display:flex;align-items:center;gap:14px}
 .isl-dock .btn{min-height:44px}
-.isl-hint{font-size:13px;color:var(--ink);background:rgba(255,255,255,.85);padding:6px 12px;border-radius:999px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-@media (max-width:620px){header.site nav{order:1}.isl-hint{display:none}}
+@media (max-width:620px){header.site nav{order:1}}
 @media (prefers-reduced-motion:reduce){.page.sailing{transition:none}.isl-fill,.isl-loader{transition:none}}
 </style>
 </head>
@@ -677,7 +676,7 @@ body.island-mode footer,body.island-mode .progress{display:none}
   <div class="isl-loader" role="status">Setting sail · Portfolio Island
     <div class="isl-track" role="progressbar" aria-label="Loading Portfolio Island" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="isl-fill"></div></div>
   </div>
-  <div class="isl-dock" hidden><a class="btn" href="#list">Skip to list</a><span class="isl-hint">Drag to look around. Select a numbered pin to open it.</span></div>
+  <div class="isl-dock" hidden><a class="btn" href="#list">Skip to list</a></div>
 </div>
 </main>
 
@@ -708,7 +707,7 @@ body.island-mode footer,body.island-mode .progress{display:none}
   // Portfolio has two views: the 3D island (#island, or a landmark such as #techno) and the list (#list = #portfolio).
   const pages=[...document.querySelectorAll('.page')];
   const navLinks=[...document.querySelectorAll('nav a[data-nav]')];
-  const ISL_IDS=['build','techno','nlp','senti','charts','harbor'];
+  const ISL_IDS=['techno','nlp','senti','charts','harbor'];
   const Isle={supported:false,ready:false,api:null,loading:null,want:null};
   let currentPage='home';
   function route(){
@@ -1104,7 +1103,7 @@ body.island-mode footer,body.island-mode .progress{display:none}
     islTrack=islPage.querySelector('.isl-track'),islFill=islPage.querySelector('.isl-fill'),islDock=islPage.querySelector('.isl-dock');
   const viewToggle=document.getElementById('view-toggle'),backIsland=document.querySelector('.back-island');
   // [file, approximate size in bytes, used for the progress bar when the server compresses the response]
-  const ISL_FILES=[['vendor/OrbitControls.js',26542],['css/island.css',5448],['js/island.js',35548]];
+  const ISL_FILES=[['vendor/OrbitControls.js',26542],['css/island.css',6505],['js/island.js',33644]];
   function islProgress(f){
     f=clamp(f,0,1);islFill.style.transform=`scaleX(${f.toFixed(3)})`;islTrack.setAttribute('aria-valuenow',String(Math.round(f*100)));
   }

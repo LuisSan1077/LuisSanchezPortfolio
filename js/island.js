@@ -5,14 +5,14 @@
    PortfolioIsland.create(window.__sea3d, opts). The island is drawn into the hero's own
    three.js scene, so the hero sailboat can sail straight out to it and then circle it.
 
-   All case-study text is read from the page's existing HTML (the Portfolio, Experience and
-   "How I Build Products" sections) and cloned into the panel, so the island always says
+   All case-study text is read from the page's existing HTML (the Portfolio and Experience
+   sections) and cloned into the panel, so the island always says
    exactly what the list view says. Nothing is drawn as text in 3D. */
 (function(){
 'use strict';
 
-const ORDER=['build','techno','nlp','senti','charts','harbor'];
-const NAMES={build:'How I Build',techno:'Techno Blockz',nlp:'NLP for Social Determinants of Health',
+const ORDER=['techno','nlp','senti','charts','harbor'];
+const NAMES={techno:'Techno Blockz',nlp:'NLP for Social Determinants of Health',
   senti:'Review Sentiment Visualizer',charts:'Recreating Published Charts',harbor:'Experience'};
 
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
@@ -63,20 +63,7 @@ function projectContent(prefix,extra){
 
 function buildContent(){
   const C={};
-  // 1. How I Build: the "How I Build Products" section on the home page
-  const sec=$$('#home section').find(s=>/How I Build Products/.test(txt($('h2',s))));
-  if(sec){
-    const steps=el('ol','isl-steps');
-    $$('.card',sec).forEach(card=>{
-      const li=el('li');
-      li.append(el('h3',null,txt($('h3',card))));
-      if($('.sub',card))li.append(el('p',null,txt($('.sub',card))));
-      if($('.proof',card))li.append(el('p','proof',txt($('.proof',card))));
-      steps.append(li);
-    });
-    C.build={kicker:txt($('.kicker',sec)),title:txt($('h2',sec)),summary:$('.lead',sec)?clean($('.lead',sec)):null,extra:steps,links:[],stats:[]};
-  }
-  // 2-5. Portfolio cards
+  // 1-4. Portfolio cards
   C.techno=projectContent('Techno Blockz');
   C.nlp=projectContent('NLP for Social',()=>({stats:$$('#case-study .metric').map(clean)}));
   C.senti=projectContent('Review Sentiment');
@@ -85,7 +72,7 @@ function buildContent(){
     const a=el('a','btn solid','View in portfolio →');a.href='#list';
     return {links:[a]};
   });
-  // 6. Experience: a short summary of the roles, plus the Experience page and the résumé
+  // 5. Experience: a short summary of the roles, plus the Experience page and the résumé
   const ex=$('#experience');
   if(ex){
     const roles=el('ul','isl-roles');
@@ -185,35 +172,7 @@ window.PortfolioIsland={async create(S,opts){
   }
   const faceOut=(g,x,z)=>{g.rotation.y=Math.atan2(x,z);};
 
-  // 1. How I Build: three signal buoys in the water, one per step (discover, plan, measure)
-  const buoys=[];
-  {
-    const a0=2.75,r=25,cx=Math.cos(a0)*r,cz=Math.sin(a0)*r;
-    landmark('build',cx,cz,{y:0,hitGeo:new T.CylinderGeometry(5.2,5.2,5,12),hitY:1.5,labelY:4.6,focusY:1,dist:24,elev:.42});
-    [-1,0,1].forEach((k,i)=>{
-      const a=a0+k*.15,bx=Math.cos(a)*(r+k*k*.6),bz=Math.sin(a)*(r+k*k*.6);
-      const b=new T.Group();
-      b.add(mesh(new T.CylinderGeometry(.7,.95,1.1,8),flat(i===1?COL.white:COL.accent),0,.2,0));
-      b.add(mesh(new T.CylinderGeometry(.74,.74,.22,8),flat(i===1?COL.accent:COL.white),0,.62,0));
-      b.add(mesh(new T.CylinderGeometry(.07,.07,1.7,5),flat(COL.ink),0,1.5,0));
-      const top=new T.Group();top.position.y=2.45;b.add(top);
-      if(i===0){ // a lens: discovery and research
-        const ring=mesh(new T.TorusGeometry(.32,.08,5,10),flat(COL.accent));top.add(ring);
-        const handle=mesh(new T.CylinderGeometry(.06,.06,.4,5),flat(COL.ink),.3,-.3,0);handle.rotation.z=.8;top.add(handle);
-      }else if(i===1){ // a pennant: strategy and roadmapping
-        const s=new T.Shape();s.moveTo(0,.35);s.lineTo(.8,.12);s.lineTo(0,-.12);s.closePath();
-        top.add(mesh(new T.ShapeGeometry(s),flat(COL.accent,{side:T.DoubleSide}),0,0,0));
-      }else{ // bars: delivery and metrics
-        [[-.24,.3],[0,.55],[.24,.42]].forEach(([bx2,h])=>top.add(box(.16,h,.16,COL.accent,bx2,h/2-.2,0)));
-      }
-      const lamp=mesh(new T.SphereGeometry(.13,6,4),flat(COL.soft,{emissive:0xEAF1F9,emissiveIntensity:.6}),0,2.05,0);b.add(lamp);
-      b.userData={x:cx+(bx-cx),z:cz+(bz-cz),ph:i*1.7};
-      b.position.set(bx-cx,0,bz-cz);
-      LM.build.group.add(b);buoys.push(b);
-    });
-  }
-
-  // 2. Techno Blockz: a beach DJ stage; four light panels pulse on the beat
+  // 1. Techno Blockz: a beach DJ stage; four light panels pulse on the beat
   const djPanels=[];
   {
     const a=1.75,r=rOf(a)*.68,x=Math.cos(a)*r,z=Math.sin(a)*r;
@@ -235,7 +194,7 @@ window.PortfolioIsland={async create(S,opts){
     });
   }
 
-  // 3. NLP for Social Determinants of Health: a research hut
+  // 2. NLP for Social Determinants of Health: a research hut
   {
     const a=.55,r=rOf(a)*.48,x=Math.cos(a)*r,z=Math.sin(a)*r;
     const g=landmark('nlp',x,z,{hitGeo:new T.BoxGeometry(5,5,4.4),hitY:2,labelY:5.4,focusY:1.6,dist:21,elev:.42});
@@ -250,7 +209,7 @@ window.PortfolioIsland={async create(S,opts){
     [[-1.9,.4,1.4],[-1.9,.62,1.4],[-1.75,.84,1.35]].forEach(([px,py,pz],i)=>g.add(box(.7,.2,.5,i===2?COL.accent:COL.white,px,py,pz))); // papers
   }
 
-  // 4. Review Sentiment Visualizer: a lighthouse with a rotating beam
+  // 3. Review Sentiment Visualizer: a lighthouse with a rotating beam
   let beam=null;
   {
     const a=-.55,r=rOf(a)*.83,x=Math.cos(a)*r,z=Math.sin(a)*r;
@@ -268,7 +227,7 @@ window.PortfolioIsland={async create(S,opts){
     const b1=new T.Mesh(bg,bm);b1.rotation.x=.06;beam.add(b1);
   }
 
-  // 5. Recreating Published Charts: a cartographer's hut on top of the hill
+  // 4. Recreating Published Charts: a cartographer's hut on top of the hill
   {
     const x=HILL[0],z=HILL[1];
     const g=landmark('charts',x,z,{hitGeo:new T.BoxGeometry(5,4.6,4.4),hitY:1.8,labelY:5,focusY:1.4,dist:22,elev:.45,radial:false});
@@ -289,7 +248,7 @@ window.PortfolioIsland={async create(S,opts){
     g.add(mesh(fg,flat(COL.accent,{side:T.DoubleSide}),-1.4,3.05,-.8));
   }
 
-  // 6. Experience: a harbor with a dock and moored boats
+  // 5. Experience: a harbor with a dock and moored boats
   const moored=[];
   {
     const a=-2.1,dir=V(Math.cos(a),0,Math.sin(a));
@@ -379,7 +338,12 @@ window.PortfolioIsland={async create(S,opts){
   panel.innerHTML='<div class="isl-top"><span class="isl-count"></span><button type="button" class="isl-close" aria-label="Close and return to the island overview"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div><div class="isl-scroll"></div>';
   const scroller=panel.querySelector('.isl-scroll'),countEl=panel.querySelector('.isl-count');
   panel.querySelector('.isl-close').addEventListener('click',()=>{location.hash='#island';});
-  page.append(pinList,panel);
+  const hint=el('div','isl-orbit-hint');hint.hidden=true;hint.setAttribute('aria-hidden','true');
+  hint.innerHTML='<svg viewBox="0 0 48 24" class="isl-orbit-ico"><path d="M6 12c0-4 8-7 18-7s18 3 18 7-8 7-18 7"/><path d="m28 15-4 4 4 4"/></svg><span></span>';
+  const touch=matchMedia('(hover:none)').matches;
+  hint.querySelector('span').textContent=touch?'Swipe to sail around the island':'Drag with your mouse to sail around the island';
+  const hideHint=()=>{if(!hint.hidden){hint.classList.add('gone');setTimeout(()=>{hint.hidden=true;},400);}};
+  page.append(pinList,panel,hint);
 
   function renderPanel(id){
     const c=content[id]||{title:NAMES[id]},i=ORDER.indexOf(id);
@@ -399,14 +363,14 @@ window.PortfolioIsland={async create(S,opts){
     if(c.links&&c.links.length){const g=el('div','isl-links');c.links.forEach(a=>g.append(a.cloneNode(true)));scroller.append(g);}
     // previous / next landmark
     const nav=el('nav','isl-nav');nav.setAttribute('aria-label','Previous and next landmark');
-    const prev=ORDER[(i+5)%6],next=ORDER[(i+1)%6];
+    const N=ORDER.length,prev=ORDER[(i+N-1)%N],next=ORDER[(i+1)%N];
     const pa=el('a','isl-prev');pa.href='#'+prev;pa.innerHTML='<span aria-hidden="true">←</span> ';pa.append(`${ORDER.indexOf(prev)+1} ${NAMES[prev]}`);
     pa.setAttribute('aria-label',`Previous landmark: ${NAMES[prev]}`);
     const na=el('a','isl-next');na.href='#'+next;na.append(`${ORDER.indexOf(next)+1} ${NAMES[next]}`);na.insertAdjacentHTML('beforeend',' <span aria-hidden="true">→</span>');
     na.setAttribute('aria-label',`Next landmark: ${NAMES[next]}`);
-    nav.append(pa,el('span','isl-of',`${i+1} of 6`),na);
+    nav.append(pa,el('span','isl-of',`${i+1} of ${ORDER.length}`),na);
     scroller.append(nav);
-    countEl.textContent=`${i+1} of 6`;
+    countEl.textContent=`${i+1} of ${ORDER.length}`;
     scroller.scrollTop=0;
   }
 
@@ -418,7 +382,7 @@ window.PortfolioIsland={async create(S,opts){
   controls.rotateSpeed=.6;controls.zoomSpeed=.8;
   controls.autoRotateSpeed=.45;
   let touched=false;
-  controls.addEventListener('start',()=>{touched=true;controls.autoRotate=false;});
+  controls.addEventListener('start',()=>{touched=true;controls.autoRotate=false;hideHint();});
 
   // ---------------------------------------------------------------- state
   const R=34;                                   // the sailboat's circle around the island
@@ -514,6 +478,7 @@ window.PortfolioIsland={async create(S,opts){
       controls.autoRotate=!touched&&!reduce.matches;controls.enableDamping=!reduce.matches;
       controls.update();
       pinList.hidden=false;
+      if(!touched){hint.classList.remove('gone');hint.hidden=false;}
       const cb=onArrive;onArrive=null;if(cb)cb();
       if(pending!==undefined){const p=pending;pending=undefined;go(p);}
     }
@@ -533,11 +498,6 @@ window.PortfolioIsland={async create(S,opts){
       isea.position.set(C.x,0,C.z);igrid.position.set(C.x,.02,C.z);return true;
     },
     update(t,dt){
-      buoys.forEach(b=>{
-        const wx=C.x+LM.build.group.position.x+b.position.x,wz=C.z+LM.build.group.position.z+b.position.z;
-        b.position.y=S.wave(wx,wz,t)-.15;
-        b.rotation.set(Math.sin(t*1.2+b.userData.ph)*.1,b.userData.ph,Math.cos(t*1.05+b.userData.ph)*.09);
-      });
       const hg=LM.harbor.group;
       moored.forEach(b=>{
         tmp2.set(b.userData.lx,0,b.userData.lz).applyAxisAngle(UP,hg.rotation.y).add(hg.position).add(C);
@@ -626,7 +586,7 @@ window.PortfolioIsland={async create(S,opts){
   function open(id){
     const lm=LM[id];if(!lm)return;
     if(!openId){homePos.copy(cam.position);homeTarget.copy(controls.target);}
-    const prevId=openId;openId=id;
+    const prevId=openId;openId=id;hideHint();
     ORDER.forEach(k=>pins[k].setAttribute('aria-current',String(k===id)));
     renderPanel(id);
     panel.hidden=false;
@@ -664,9 +624,10 @@ window.PortfolioIsland={async create(S,opts){
       speed=reduce.matches?0:7;
       camFrom.copy(cam.position);cam.getWorldDirection(tmp);lookFrom.copy(cam.position).addScaledVector(tmp,20);
       startOff.copy(cam.position).sub(S.boat.position);enterT0=performance.now();
-      ovTarget.set(C.x,1.5,C.z);
-      const az=Math.atan2(P0.z-C.z,P0.x-C.x)-dirS*.55;
-      poseAround(ovTarget,az,narrow()?86:66,.86,ovPos);
+      // first view: low over the water, from the side the boat sails in on (not a bird's-eye view)
+      ovTarget.set(C.x,2.6,C.z);
+      const az=Math.atan2(P0.z-C.z,P0.x-C.x)+dirS*.35;
+      poseAround(ovTarget,az,narrow()?72:54,1.24,ovPos);
       cam.far=700;cam.updateProjectionMatrix();
       S.buoys.forEach(b=>b.visible=false);
       controls.enabled=false;controls.autoRotate=false;
@@ -675,7 +636,7 @@ window.PortfolioIsland={async create(S,opts){
     exit(){
       active=false;state='off';window.__islandHook=null;arrived=false;pending=undefined;
       controls.enabled=false;controls.autoRotate=false;
-      openId=null;panel.hidden=true;pinList.hidden=true;fl=null;vo=0;
+      openId=null;panel.hidden=true;pinList.hidden=true;hint.hidden=true;fl=null;vo=0;
       island.visible=false;isea.visible=igrid.visible=false;S.sea.visible=S.grid.visible=true;
       seaBlend(0);
       scene.fog.near=heroCol.fogN;scene.fog.far=heroCol.fogF;
