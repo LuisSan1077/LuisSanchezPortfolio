@@ -300,7 +300,7 @@ dialog img{display:block;width:100%;height:auto;max-height:80vh;object-fit:conta
   .timeline{padding-left:30px}.timeline::before,.timeline::after{left:6px}.role::before{left:-32px}
   .card{padding:20px}
   .pcard{padding:8px}
-  .page-hero{padding-block:132px 36px}
+  .page-hero{padding-block:150px 36px}
   .page-hero .lead{font-size:17px}
   .glance{gap:8px;margin-top:22px}
   .glance .metric{padding:12px 8px}
@@ -429,23 +429,6 @@ body.island-mode footer,body.island-mode .progress{display:none}
   </div></section>
 
 
-  <section id="contact"><div class="wrap grid g2" style="align-items:center;gap:40px">
-    <div class="card tilt" data-reveal="left"><div class="kicker">Recognition</div>
-      <p class="quote">“Context-Aware Extraction of Social Determinants of Health from Pediatric Transplant Social Work Notes”</p>
-      <div style="font-size:14px;margin-bottom:12px"><b>Co-author, full paper under review at IEEE ICHI 2027</b></div>
-      <p class="quote" style="font-size:.85em">“Annotation and Extraction of Social Determinants of Health from Social Worker Notes of Pediatric Transplantation”</p>
-      <div style="font-size:14px"><b>Co-author, abstract accepted to the 2025 AMIA Symposium</b><br><span style="color:var(--mid)">Also: 2024 President’s List · Bright Futures Scholarship · Army Scholarship</span></div></div>
-    <div class="panel" style="text-align:center;--d:.12s" data-reveal><div class="kicker">Let’s chat!</div><h2 class="grad">Let’s build something together</h2>
-      <p style="color:var(--mid);margin-bottom:18px">Open to product management internships and APM roles.</p>
-      <p class="email">sanchez.luisr10@gmail.com</p>
-      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-        <button class="btn solid" id="copy-email" type="button"><svg class="i"><use href="#i-mail"/></svg><span>Copy Email</span></button>
-        <a class="btn" href="https://www.linkedin.com/in/luis-sanchez-3a9812260/" target="_blank" rel="noopener"><svg class="i"><use href="#i-linkedin"/></svg>LinkedIn</a>
-        <a class="btn" href="https://github.com/LuisSan1077" target="_blank" rel="noopener"><svg class="i"><use href="#i-github"/></svg>GitHub</a>
-      </div>
-      <p id="copy-note" aria-live="polite" style="font-size:12px;color:var(--mid);margin-top:12px"></p>
-    </div>
-  </div></section>
 </div>
 
 <!-- ======================= EXPERIENCE ======================= -->
@@ -619,6 +602,23 @@ body.island-mode footer,body.island-mode .progress{display:none}
           <a class="go" href="https://luissan1077.github.io/TechnoBlockz.github.io/" target="_blank" rel="noopener">Play it live →</a>
         </div>
       </article>
+      <article class="card pcard" data-cat="communication information technology" data-reveal><button class="frame" data-img="rave" data-cap="RAVE.EXE: a retro computer playing beat-synced visuals in a Frutiger Aero landscape" aria-label="Enlarge RAVE.EXE screenshot"><img src="img/rave.webp" width="1040" height="650" loading="lazy" decoding="async" alt="RAVE.EXE: a beige retro desktop computer in a sunny landscape, its CRT screen showing a chrome donut over a neon wireframe grid"></button>
+        <div class="body">
+          <div class="kicker" style="margin:0">Product · Web App · Music</div>
+          <h3>RAVE.EXE: A Music Visualizer That Never Repeats</h3>
+          <p class="desc">Drop in a song and a retro computer plays a visual show synced to the beat. The app analyzes the track right in the browser: it finds the tempo, maps the song’s energy, spots the drops and guesses the genre. Then it generates scenes that change on the bar and switch on every drop, and it records the show so you can download it as a video. Nothing is uploaded, and there are no runtime dependencies.</p>
+          <dl class="facts">
+            <dt>My role</dt><dd>Creator. I designed and built it: the concept, the look (a vintage computer in a Frutiger Aero landscape that turns into a synthwave night) and the rules for what makes a good scene. The demo track, <i>S0L!S</i> by RENE RIGS, is my own.</dd>
+            <dt>Main challenges</dt><dd>Tempo detection kept landing on half or double the real speed, which throws every visual off the beat. Scoring each candidate tempo at two and four beats as well fixed that. Random scenes also tended to stack objects on top of each other or cut them off at the edge, so a layout step now checks that every object fits, even while it moves, and drops one if it can’t.</dd>
+            <dt>Skills I built</dt><dd><b>Technical:</b> audio analysis with the Web Audio API, WebGL shaders, procedural generation, and automated tests that run on every push.<br><b>Soft skills:</b> defining “good” as rules a machine can check, and measuring results instead of eyeballing them.</dd>
+            <dt>How it prepares me</dt><dd>I set measurable quality bars and proved them: tempo error of at most 0.23% across 12 test tempos, a full song analyzed in about 110 ms, and 1,000 random scenes with zero overlaps. That is how I want to run acceptance criteria as a PM.</dd>
+          </dl>
+          <div class="comps"><span>Demonstrates</span><span class="comp">Communicating Effectively</span><span class="comp">Managing Information</span><span class="comp">Applying Technology</span></div>
+          <div class="tags"><span class="tag">Product direction</span><span class="tag">Web Audio</span><span class="tag">WebGL shaders</span><span class="tag">Procedural design</span><span class="tag">Automated testing</span></div>
+          <a class="go" href="https://luissan1077.github.io/Rave.exe/" target="_blank" rel="noopener">Try it live →</a>
+          <a class="go" href="https://github.com/LuisSan1077/Rave.exe" target="_blank" rel="noopener">See the code →</a>
+        </div>
+      </article>
       <article class="card pcard" data-cat="communication information technology" data-reveal><button class="frame" data-img="sentiment" data-cap="Review Sentiment Visualizer: the web app built after the internship" aria-label="Enlarge Review Sentiment Visualizer screenshot"><img src="img/sentiment.webp" width="960" height="600" loading="lazy" decoding="async" alt="Review Sentiment Visualizer web app showing review counts, average sentiment and a sentiment-by-star-rating chart"></button>
         <div class="body">
           <div class="kicker" style="margin:0">Product · Data · AB7 Groupe</div>
@@ -680,6 +680,31 @@ body.island-mode footer,body.island-mode .progress{display:none}
   </div></section>
 </div>
 
+<!-- ======================= CONTACT ======================= -->
+<div class="page" id="contact" hidden>
+  <div class="page-hero"><div class="wrap" data-reveal>
+    <div class="kicker">Contact</div><h1 class="grad" style="font-size:clamp(44px,6.6vw,84px)">Let’s Build Something Together</h1><p class="lead" style="margin:0">I’m open to product management internships and APM roles. If you’re hiring or just want to talk product, I’d love to hear from you.</p>
+  </div></div>
+
+  <section style="padding-top:20px"><div class="wrap grid g2" style="align-items:center;gap:40px">
+    <div class="panel" style="text-align:center" data-reveal><h2>Get in touch</h2>
+      <p style="color:var(--mid);margin-bottom:18px">Email is the fastest way to reach me.</p>
+      <p class="email">sanchez.luisr10@gmail.com</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn solid" id="copy-email" type="button"><svg class="i"><use href="#i-mail"/></svg><span>Copy Email</span></button>
+        <a class="btn" href="https://www.linkedin.com/in/luis-sanchez-3a9812260/" target="_blank" rel="noopener"><svg class="i"><use href="#i-linkedin"/></svg>LinkedIn</a>
+        <a class="btn" href="https://github.com/LuisSan1077" target="_blank" rel="noopener"><svg class="i"><use href="#i-github"/></svg>GitHub</a>
+      </div>
+      <p id="copy-note" aria-live="polite" style="font-size:12px;color:var(--mid);margin-top:12px"></p>
+    </div>
+    <div class="card tilt" data-reveal style="--d:.12s"><div class="kicker">Recognition</div>
+      <p class="quote">“Context-Aware Extraction of Social Determinants of Health from Pediatric Transplant Social Work Notes”</p>
+      <div style="font-size:14px;margin-bottom:12px"><b>Co-author, full paper under review at IEEE ICHI 2027</b></div>
+      <p class="quote" style="font-size:.85em">“Annotation and Extraction of Social Determinants of Health from Social Worker Notes of Pediatric Transplantation”</p>
+      <div style="font-size:14px"><b>Co-author, abstract accepted to the 2025 AMIA Symposium</b><br><span style="color:var(--mid)">Also: 2024 President’s List · Bright Futures Scholarship · Army Scholarship</span></div></div>
+  </div></section>
+</div>
+
 <!-- ======================= PORTFOLIO ISLAND ======================= -->
 <!-- The 3D island is drawn on the sea canvas behind this layer. Pins and the case-study panel are
      added by js/island.js, which loads only when this page is opened. -->
@@ -699,7 +724,7 @@ body.island-mode footer,body.island-mode .progress{display:none}
   <div class="icons">
     <a href="https://www.linkedin.com/in/luis-sanchez-3a9812260/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="i"><use href="#i-linkedin"/></svg></a>
     <a href="https://github.com/LuisSan1077" target="_blank" rel="noopener" aria-label="GitHub"><svg class="i"><use href="#i-github"/></svg></a>
-    <a href="#contact" aria-label="Email"><svg class="i"><use href="#i-mail"/></svg></a>
+    <a href="#contact" aria-label="Contact"><svg class="i"><use href="#i-mail"/></svg></a>
   </div>
 </div></footer>
 
@@ -720,7 +745,7 @@ body.island-mode footer,body.island-mode .progress{display:none}
   // Portfolio has two views: the 3D island (#island, or a landmark such as #techno) and the list (#list = #portfolio).
   const pages=[...document.querySelectorAll('.page')];
   const navLinks=[...document.querySelectorAll('nav a[data-nav]')];
-  const ISL_IDS=['techno','nlp','senti','charts','harbor'];
+  const ISL_IDS=['techno','nlp','senti','charts','rave'];
   const Isle={supported:false,ready:false,api:null,loading:null,want:null};
   let currentPage='home',leavingIsland=false;
   const pageFade=document.querySelector('.page-fade');
@@ -1128,7 +1153,7 @@ body.island-mode footer,body.island-mode .progress{display:none}
     islTrack=islPage.querySelector('.isl-track'),islFill=islPage.querySelector('.isl-fill'),islDock=islPage.querySelector('.isl-dock');
   const viewToggle=document.getElementById('view-toggle'),backIsland=document.querySelector('.back-island');
   // [file, approximate size in bytes, used for the progress bar when the server compresses the response]
-  const ISL_FILES=[['vendor/OrbitControls.js',26542],['css/island.css',6505],['js/island.js',34533]];
+  const ISL_FILES=[['vendor/OrbitControls.js',26542],['css/island.css',6523],['js/island.js',34980]];
   function islProgress(f){
     f=clamp(f,0,1);islFill.style.transform=`scaleX(${f.toFixed(3)})`;islTrack.setAttribute('aria-valuenow',String(Math.round(f*100)));
   }
