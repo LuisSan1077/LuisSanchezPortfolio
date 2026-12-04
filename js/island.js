@@ -228,28 +228,41 @@ window.PortfolioIsland={async create(S,opts){
     g.add(mesh(fg,flat(COL.accent,{side:T.DoubleSide}),-1.4,3.05,-.8));
   }
 
-  // 5. RAVE.EXE: a giant beige retro computer on the beach; the screen flashes on the beat and a chrome donut spins in it
+  // 5. RAVE.EXE: a wooden desk on the beach with a beige retro computer on it; the screen flashes on the beat
+  //    and a chrome donut spins in it
   let raveScreen=null,raveDonut=null;
   {
     const a=-2.1,r=rOf(a)*.74,x=Math.cos(a)*r,z=Math.sin(a)*r;
-    const g=landmark('rave',x,z,{hitGeo:new T.BoxGeometry(6,6.4,5.2),hitY:2.6,labelY:6.2,focusY:2.2,dist:27,elev:.34});
+    const g=landmark('rave',x,z,{hitGeo:new T.BoxGeometry(6.4,6.6,5),hitY:2.6,labelY:6.6,focusY:2.8,dist:25,elev:.32});
     faceOut(g,x,z);
-    const BEIGE=0xE9E2CF,BEIGE_D=0xCFC6AE;
-    g.add(box(5.4,.35,4.4,COL.rock,0,-.05,0));                         // slab under it
-    g.add(box(5,1,3.6,BEIGE,0,.6,.2));                                 // desktop unit
-    g.add(box(1.6,.1,.08,0x8C8574,-1.3,.75,2.02));                     // floppy slot
-    g.add(box(.5,.12,.08,0x8C8574,1.6,.75,2.02));
-    g.add(box(4.2,3.4,3,BEIGE,0,2.8,-.1));                             // monitor
-    g.add(box(3.7,2.9,.12,BEIGE_D,0,2.85,1.42));                        // bezel
+    const BEIGE=0xE9E2CF,BEIGE_D=0xCFC6AE,TOP=2.1;
+    // desk: top, four legs, a drawer pedestal and a back rail
+    g.add(box(5.8,.24,3.2,COL.wood,0,TOP,0));
+    [[-2.65,-1.35],[2.65,-1.35],[-2.65,1.35],[2.65,1.35]].forEach(([lx,lz])=>g.add(box(.24,TOP,.24,COL.woodDark,lx,TOP/2,lz)));
+    g.add(box(1.7,1.6,2.8,COL.wood,1.9,1.18,0));
+    [.75,1.4].forEach(dy=>{g.add(box(1.5,.5,.06,COL.woodDark,1.9,dy+.05,1.42));g.add(box(.4,.07,.08,0xC9CED6,1.9,dy+.05,1.47));});
+    g.add(box(5.2,.18,.12,COL.woodDark,0,.55,-1.35));
+    const y0=TOP+.12;
+    // computer: desktop unit, monitor on top, keyboard in front
+    g.add(box(3,.6,2,BEIGE,-.3,y0+.3,-.35));
+    g.add(box(1,.07,.06,0x8C8574,-1.1,y0+.32,.66));                   // floppy slot
+    g.add(box(2.6,2.1,1.8,BEIGE,-.3,y0+1.65,-.45));                   // monitor
+    g.add(box(2.3,1.8,.1,BEIGE_D,-.3,y0+1.68,.46));                    // bezel
     raveScreen=new T.MeshStandardMaterial({color:0x120A30,emissive:0x3A2BE0,emissiveIntensity:.8,flatShading:true,roughness:.3});
-    g.add(mesh(new T.BoxGeometry(3.2,2.4,.06),raveScreen,0,2.9,1.5));
-    // neon floor grid on the screen
-    for(let k=0;k<4;k++)g.add(box(3.1,.04,.02,0x36C5E0,0,2.0+k*.16,1.54));
-    raveDonut=mesh(new T.TorusGeometry(.42,.2,8,14),flat(0xE6E9EE,{metalness:.6,roughness:.25}),0,3.05,1.72);
+    g.add(mesh(new T.BoxGeometry(1.95,1.45,.05),raveScreen,-.3,y0+1.72,.53));
+    for(let k=0;k<3;k++)g.add(box(1.85,.03,.02,0x36C5E0,-.3,y0+1.18+k*.12,.56));  // neon grid lines
+    raveDonut=mesh(new T.TorusGeometry(.26,.12,8,14),flat(0xE6E9EE,{metalness:.6,roughness:.25}),-.3,y0+1.85,.68);
     g.add(raveDonut);
-    [0xE5484D,0xF5A623,0x5BC46A,0x36C5E0].forEach((c,i)=>g.add(box(.09,.07,.04,c,-1.55,1.62-i*.07,1.5))); // rainbow badge
-    g.add(box(4.6,.2,1.4,BEIGE,0,.3,3.1));                             // keyboard
-    for(let k=0;k<3;k++)g.add(box(4.1,.06,.28,BEIGE_D,0,.43,2.7+k*.36));
+    [0xE5484D,0xF5A623,0x5BC46A,0x36C5E0].forEach((c,i)=>g.add(box(.06,.045,.03,c,-1.3,y0+.92-i*.045,.52))); // rainbow badge
+    g.add(box(2.6,.12,.8,BEIGE,-.3,y0+.06,1.05));                      // keyboard
+    for(let k=0;k<3;k++)g.add(box(2.3,.04,.16,BEIGE_D,-.3,y0+.14,.8+k*.22));
+    g.add(box(.35,.1,.5,BEIGE,1.55,y0+.05,1.05));                      // mouse
+    // a speaker on the desk and a stool in front of it
+    g.add(box(.6,1,.6,COL.ink,2.2,y0+.5,-.6));
+    g.add(mesh(new T.CylinderGeometry(.2,.2,.04,10),flat(0x555B63),2.2,y0+.6,-.29).rotateX(Math.PI/2));
+    g.add(mesh(new T.CylinderGeometry(.75,.75,.18,10),flat(COL.accent),-.3,1.25,2.4));
+    g.add(mesh(new T.CylinderGeometry(.1,.1,1.15,6),flat(COL.ink),-.3,.6,2.4));
+    g.add(mesh(new T.CylinderGeometry(.55,.55,.08,10),flat(COL.ink),-.3,.04,2.4));
   }
   progress(.6);await nextFrame();
 
@@ -500,11 +513,12 @@ window.PortfolioIsland={async create(S,opts){
   function updatePins(){
     if(pinList.hidden)return;
     const W=innerWidth,H=innerHeight,list=[];
-    // phones: with a case study open there's only a thin strip above the sheet, so show just its pin
+    // phones: with a case study open there's only a thin strip above the sheet, and the sheet already names
+    // the landmark, so the pins step aside and leave the landmark in view
     const solo=narrow()&&openId;
     ORDER.forEach(id=>{
       const lm=LM[id],b=pins[id];
-      if(solo&&id!==openId){b.style.visibility='hidden';return;}
+      if(solo){b.style.visibility='hidden';return;}
       pv.copy(lm.anchor).add(C);
       const dCam=pv.distanceTo(cam.position);
       pv.project(cam);
@@ -514,7 +528,7 @@ window.PortfolioIsland={async create(S,opts){
       list.push({b,x:(pv.x+1)/2*W,y:(1-pv.y)/2*H,d:dCam,w:b.offsetWidth||120,h:b.offsetHeight||44});
     });
     // keep every pin below the floating header and above the bottom buttons
-    const minY=(headerEl?headerEl.getBoundingClientRect().bottom:0)+10+12,maxY=solo?H*.28-8:H-84;
+    const minY=(headerEl?headerEl.getBoundingClientRect().bottom:0)+10+12,maxY=H-84;
     const fit=(p,y)=>clamp(y,minY+p.h,Math.max(minY+p.h,maxY));
     const clash=(p,y)=>placed.find(q=>Math.abs(q.x-p.x)<(q.w+p.w)/2+6&&Math.abs(q.y-y)<(q.h+p.h)/2+4);
     // nearest pins keep their spot; a pin that would cover another moves just above it, or below it near the header
@@ -579,6 +593,7 @@ window.PortfolioIsland={async create(S,opts){
     openId=null;panel.hidden=true;
     ORDER.forEach(k=>pins[k].setAttribute('aria-current','false'));
     flyTo(homePos,homeTarget,0);
+    updatePins();   // un-hide the pins first so focus can return to this one
     if(pins[id])pins[id].focus({preventScroll:true});
   }
   function go(id){
