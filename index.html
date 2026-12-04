@@ -1153,7 +1153,7 @@ body.island-mode footer,body.island-mode .progress{display:none}
     islTrack=islPage.querySelector('.isl-track'),islFill=islPage.querySelector('.isl-fill'),islDock=islPage.querySelector('.isl-dock');
   const viewToggle=document.getElementById('view-toggle'),backIsland=document.querySelector('.back-island');
   // [file, approximate size in bytes, used for the progress bar when the server compresses the response]
-  const ISL_FILES=[['vendor/OrbitControls.js',26542],['css/island.css',6523],['js/island.js',35195]];
+  const ISL_FILES=[['vendor/OrbitControls.js',26542],['css/island.css',6523],['js/island.js',34980]];
   function islProgress(f){
     f=clamp(f,0,1);islFill.style.transform=`scaleX(${f.toFixed(3)})`;islTrack.setAttribute('aria-valuenow',String(Math.round(f*100)));
   }

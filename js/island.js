@@ -228,9 +228,8 @@ window.PortfolioIsland={async create(S,opts){
     g.add(mesh(fg,flat(COL.accent,{side:T.DoubleSide}),-1.4,3.05,-.8));
   }
 
-  // 5. RAVE.EXE: a wooden desk on the beach with a beige retro computer on it; the screen flashes on the beat
-  //    and a chrome donut spins in it
-  let raveScreen=null,raveDonut=null;
+  // 5. RAVE.EXE: a wooden desk on the beach with a beige retro computer on it; a chrome donut spins on its blue screen
+  let raveDonut=null;
   {
     const a=-2.1,r=rOf(a)*.74,x=Math.cos(a)*r,z=Math.sin(a)*r;
     const g=landmark('rave',x,z,{hitGeo:new T.BoxGeometry(6.4,6.6,5),hitY:2.6,labelY:6.6,focusY:2.8,dist:25,elev:.32});
@@ -248,7 +247,7 @@ window.PortfolioIsland={async create(S,opts){
     g.add(box(1,.07,.06,0x8C8574,-1.1,y0+.32,.66));                   // floppy slot
     g.add(box(2.6,2.1,1.8,BEIGE,-.3,y0+1.65,-.45));                   // monitor
     g.add(box(2.3,1.8,.1,BEIGE_D,-.3,y0+1.68,.46));                    // bezel
-    raveScreen=new T.MeshStandardMaterial({color:0x120A30,emissive:0x3A2BE0,emissiveIntensity:.8,flatShading:true,roughness:.3});
+    const raveScreen=new T.MeshStandardMaterial({color:0x0B2A6B,emissive:0x1F5FD6,emissiveIntensity:.75,flatShading:true,roughness:.3});
     g.add(mesh(new T.BoxGeometry(1.95,1.45,.05),raveScreen,-.3,y0+1.72,.53));
     for(let k=0;k<3;k++)g.add(box(1.85,.03,.02,0x36C5E0,-.3,y0+1.18+k*.12,.56));  // neon grid lines
     raveDonut=mesh(new T.TorusGeometry(.26,.12,8,14),flat(0xE6E9EE,{metalness:.6,roughness:.25}),-.3,y0+1.85,.68);
@@ -487,12 +486,8 @@ window.PortfolioIsland={async create(S,opts){
       // DJ stage: 124 BPM, the lit panel steps along the row on every beat
       const beat=t*124/60,step=Math.floor(beat)%4,env=Math.pow(1-(beat%1),2.2);
       djPanels.forEach((m,i)=>{m.emissiveIntensity=reduce.matches?.9:(i===step?.35+env*2.4:.3);});
-      // RAVE.EXE: the screen changes colour every bar and pulses on the beat; the donut spins
-      if(!reduce.matches){
-        raveScreen.emissive.setHSL((.7+Math.floor(beat/4)*.13)%1,.85,.45);
-        raveScreen.emissiveIntensity=.55+env*.9;
-        raveDonut.rotation.set(t*1.3,t*.9,0);
-      }
+      // RAVE.EXE: the chrome donut spins on the blue screen
+      if(!reduce.matches)raveDonut.rotation.set(t*1.3,t*.9,0);
       if(beam&&!reduce.matches)beam.rotation.y=t*.9;
       clouds.forEach((c,i)=>{
         const a=i*.9+t*.006,rr=78+(i%3)*14;
