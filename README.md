@@ -11,7 +11,7 @@
 - **How I build products:** discovery and research, strategy and roadmapping, delivery and metrics.
 - **Experience and skills:** product manager and business analyst internships, undergraduate research and a tech fellowship, plus skills, tools, education and certifications, all on one page.
 - **Projects and case studies:** [Techno Blockz](https://luissan1077.github.io/TechnoBlockz.github.io/), [RAVE.EXE](https://luissan1077.github.io/Rave.exe/) (a beat-synced music visualizer), NLP for social determinants of health, a [review sentiment visualizer](https://github.com/LuisSan1077/Review-Sentiment-analyzer) and recreated published charts.
-- **Contact:** its own page with email, LinkedIn and GitHub, plus research recognition.
+- **Contact:** its own page with email, LinkedIn and GitHub. Research recognition sits at the end of the home page.
 - **Portfolio Island:** the Portfolio link sails the hero boat out to a low-poly island. Each of its five landmarks opens a case study. The **List** view shows the same work as plain cards.
 
 <img src="docs/mobile.jpg" alt="Portfolio on a phone" width="260">
