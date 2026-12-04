@@ -5,15 +5,17 @@
    PortfolioIsland.create(window.__sea3d, opts). The island is drawn into the hero's own
    three.js scene, so the hero sailboat can sail straight out to it and then circle it.
 
-   All case-study text is read from the page's existing HTML (the Portfolio and Experience
-   sections) and cloned into the panel, so the island always says
+   All case-study text is read from the page's existing HTML (the Portfolio list view)
+   and cloned into the panel, so the island always says
    exactly what the list view says. Nothing is drawn as text in 3D. */
 (function(){
 'use strict';
 
-const ORDER=['techno','nlp','senti','charts','harbor'];
+const ORDER=['techno','nlp','senti','charts','rave'];
 const NAMES={techno:'Techno Blockz',nlp:'NLP for Social Determinants of Health',
-  senti:'Review Sentiment Visualizer',charts:'Recreating Published Charts',harbor:'Experience'};
+  senti:'Review Sentiment Visualizer',charts:'Recreating Published Charts',rave:'RAVE.EXE'};
+// short labels for the pins on phones, where the full names don't fit
+const SHORT={techno:'Techno Blockz',nlp:'NLP Research',senti:'Sentiment',charts:'Charts',rave:'RAVE.EXE'};
 
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -72,30 +74,9 @@ function buildContent(){
     const a=el('a','btn solid','View in portfolio →');a.href='#list';
     return {links:[a]};
   });
-  // 5. Experience: a short summary of the roles, plus the Experience page and the résumé
-  const ex=$('#experience');
-  if(ex){
-    const roles=el('ul','isl-roles');
-    $$('.role',ex).forEach(r=>{
-      const li=el('li');
-      const head=el('div','isl-role-head');
-      head.append(el('b',null,txt($('h3',r))),el('span','date',txt($('.date',r))));
-      li.append(head,el('div','meta',txt($('.meta',r))));
-      if($('.sum',r))li.append(el('p',null,txt($('.sum',r))));
-      roles.append(li);
-    });
-    const page=el('a','btn solid','Open my Experience page');page.href='#experience';
-    const cv=$('.hero-cta a',ex);
-    const stat=$$('#skills .metric').find(m=>/internships/i.test(txt(m)));
-    C.harbor={
-      kicker:txt($('.page-hero .kicker',ex)),
-      title:txt($('.page-hero h1',ex)),
-      summary:$('.page-hero .lead',ex)?clean($('.page-hero .lead',ex)):null,
-      extra:roles,
-      stats:stat?[clean(stat)]:[],
-      links:[page].concat(cv?asButtons([cv]).map(b=>{b.className='btn';return b;}):[])
-    };
-  }
+  // 5. RAVE.EXE, plus its measured results as stat tiles
+  C.rave=projectContent('RAVE.EXE',()=>({stats:[['0.23%','Worst tempo error across 12 test tempos'],['110 ms','To analyze a full 3:36 song']].map(([v,t])=>{
+    const m=el('div','metric');m.append(el('b',null,v),el('small',null,t));return m;})}));
   return C;
 }
 
@@ -108,7 +89,6 @@ window.PortfolioIsland={async create(S,opts){
   const progress=opts.onProgress||(()=>{});
   const narrow=()=>innerWidth<600;
   const V=(x,y,z)=>new T.Vector3(x||0,y||0,z||0);
-  const UP=V(0,1,0);
 
   const matCache={};
   const flat=(c,o)=>{
@@ -248,35 +228,28 @@ window.PortfolioIsland={async create(S,opts){
     g.add(mesh(fg,flat(COL.accent,{side:T.DoubleSide}),-1.4,3.05,-.8));
   }
 
-  // 5. Experience: a harbor with a dock and moored boats
-  const moored=[];
+  // 5. RAVE.EXE: a giant beige retro computer on the beach; the screen flashes on the beat and a chrome donut spins in it
+  let raveScreen=null,raveDonut=null;
   {
-    const a=-2.1,dir=V(Math.cos(a),0,Math.sin(a));
-    let rs=8;while(rs<30&&ground(dir.x*rs,dir.z*rs)>.95)rs+=.25;
-    const x=dir.x*(rs-.5),z=dir.z*(rs-.5);
-    const g=landmark('harbor',x,z,{y:1.0,hitGeo:new T.BoxGeometry(9,4,12),hitY:.8,labelY:3.6,focusY:.4,dist:26,elev:.45});
+    const a=-2.1,r=rOf(a)*.74,x=Math.cos(a)*r,z=Math.sin(a)*r;
+    const g=landmark('rave',x,z,{hitGeo:new T.BoxGeometry(6,6.4,5.2),hitY:2.6,labelY:6.2,focusY:2.2,dist:27,elev:.34});
     faceOut(g,x,z);
-    g.add(box(1.9,.22,10.5,COL.wood,0,.05,5));
-    g.add(box(5,.22,1.9,COL.wood,0,.05,10.2));
-    for(let k=0;k<5;k++)[-.85,.85].forEach(px=>g.add(mesh(new T.CylinderGeometry(.11,.11,2.6,5),flat(COL.woodDark),px,-1.2,1.4+k*2.2)));
-    [-2.3,2.3].forEach(px=>g.add(mesh(new T.CylinderGeometry(.13,.13,2.8,5),flat(COL.woodDark),px,-1.1,10.2)));
-    // boathouse and crates on the shore
-    g.add(box(2.6,1.6,2.2,0xF4EEE2,-2.6,.6,-.6));
-    const r2=mesh(new T.ConeGeometry(2.1,1,4),flat(COL.rock),-2.6,1.9,-.6);r2.rotation.y=Math.PI/4;r2.scale.z=.85;g.add(r2);
-    g.add(box(.6,.6,.6,COL.woodDark,1.5,.2,-.3));g.add(box(.5,.5,.5,COL.wood,1.6,.75,-.3));
-    // moored boats
-    const hs=new T.Shape();hs.moveTo(-1.5,.42);hs.lineTo(1.7,.42);hs.lineTo(1.1,-.25);hs.lineTo(-1.05,-.25);hs.closePath();
-    const hg=new T.ExtrudeGeometry(hs,{depth:1.05,bevelEnabled:false});hg.translate(0,0,-.525);
-    [[2.3,4.2,COL.white,COL.accent],[-2.4,7.6,COL.accent,COL.white]].forEach(([px,pz,hull,trim],i)=>{
-      const b=new T.Group();
-      b.add(new T.Mesh(hg,flat(hull)));
-      b.add(box(3.1,.1,1.12,trim,.1,.32,0));
-      b.add(box(1,.55,.8,i?COL.white:COL.soft,-.3,.7,0));
-      if(i===0)b.add(box(.06,1.9,.06,COL.ink,.5,1.3,0));
-      b.rotation.y=Math.PI/2+(i?.08:-.06);
-      b.position.set(px,0,pz);b.userData={lx:px,lz:pz,ph:i*2.1};
-      g.add(b);moored.push(b);
-    });
+    const BEIGE=0xE9E2CF,BEIGE_D=0xCFC6AE;
+    g.add(box(5.4,.35,4.4,COL.rock,0,-.05,0));                         // slab under it
+    g.add(box(5,1,3.6,BEIGE,0,.6,.2));                                 // desktop unit
+    g.add(box(1.6,.1,.08,0x8C8574,-1.3,.75,2.02));                     // floppy slot
+    g.add(box(.5,.12,.08,0x8C8574,1.6,.75,2.02));
+    g.add(box(4.2,3.4,3,BEIGE,0,2.8,-.1));                             // monitor
+    g.add(box(3.7,2.9,.12,BEIGE_D,0,2.85,1.42));                        // bezel
+    raveScreen=new T.MeshStandardMaterial({color:0x120A30,emissive:0x3A2BE0,emissiveIntensity:.8,flatShading:true,roughness:.3});
+    g.add(mesh(new T.BoxGeometry(3.2,2.4,.06),raveScreen,0,2.9,1.5));
+    // neon floor grid on the screen
+    for(let k=0;k<4;k++)g.add(box(3.1,.04,.02,0x36C5E0,0,2.0+k*.16,1.54));
+    raveDonut=mesh(new T.TorusGeometry(.42,.2,8,14),flat(0xE6E9EE,{metalness:.6,roughness:.25}),0,3.05,1.72);
+    g.add(raveDonut);
+    [0xE5484D,0xF5A623,0x5BC46A,0x36C5E0].forEach((c,i)=>g.add(box(.09,.07,.04,c,-1.55,1.62-i*.07,1.5))); // rainbow badge
+    g.add(box(4.6,.2,1.4,BEIGE,0,.3,3.1));                             // keyboard
+    for(let k=0;k<3;k++)g.add(box(4.1,.06,.28,BEIGE_D,0,.43,2.7+k*.36));
   }
   progress(.6);await nextFrame();
 
@@ -293,7 +266,7 @@ window.PortfolioIsland={async create(S,opts){
     let placed=0;
     for(let i=0;i<80&&placed<18;i++){
       const a=hash(i*1.31+.2)*Math.PI*2,u=.18+hash(i*2.71)*.55,r=rOf(a)*u,x=Math.cos(a)*r,z=Math.sin(a)*r;
-      if(Object.values(LM).some(l=>Math.hypot(l.group.position.x-x,l.group.position.z-z)<(l.id==='harbor'?6:4.6)))continue;
+      if(Object.values(LM).some(l=>Math.hypot(l.group.position.x-x,l.group.position.z-z)<(l.id==='rave'?5.4:4.6)))continue;
       const y=ground(x,z);if(y<1.1)continue;
       const t=new T.Group();t.position.set(x,y,z);const s=.75+hash(i*9.1)*.6;t.scale.setScalar(s);
       t.add(mesh(trunk,flat(COL.woodDark),0,.5,0));
@@ -328,8 +301,8 @@ window.PortfolioIsland={async create(S,opts){
   const pins={};
   ORDER.forEach((id,i)=>{
     const li=el('li'),b=el('button','isl-pin');b.type='button';b.dataset.id=id;
-    b.innerHTML=`<span class="n">${i+1}</span> <span class="t"></span>`;
-    b.querySelector('.t').textContent=NAMES[id];
+    b.innerHTML=`<span class="n">${i+1}</span> <span class="t"></span><span class="s" aria-hidden="true"></span>`;
+    b.querySelector('.t').textContent=NAMES[id];b.querySelector('.s').textContent=SHORT[id];
     b.addEventListener('click',()=>{location.hash='#'+id;});
     li.append(b);pinList.append(li);pins[id]=b;
   });
@@ -498,15 +471,15 @@ window.PortfolioIsland={async create(S,opts){
       isea.position.set(C.x,0,C.z);igrid.position.set(C.x,.02,C.z);return true;
     },
     update(t,dt){
-      const hg=LM.harbor.group;
-      moored.forEach(b=>{
-        tmp2.set(b.userData.lx,0,b.userData.lz).applyAxisAngle(UP,hg.rotation.y).add(hg.position).add(C);
-        b.position.y=S.wave(tmp2.x,tmp2.z,t)-hg.position.y+.05;
-        b.rotation.z=Math.sin(t*1.1+b.userData.ph)*.06;
-      });
       // DJ stage: 124 BPM, the lit panel steps along the row on every beat
       const beat=t*124/60,step=Math.floor(beat)%4,env=Math.pow(1-(beat%1),2.2);
       djPanels.forEach((m,i)=>{m.emissiveIntensity=reduce.matches?.9:(i===step?.35+env*2.4:.3);});
+      // RAVE.EXE: the screen changes colour every bar and pulses on the beat; the donut spins
+      if(!reduce.matches){
+        raveScreen.emissive.setHSL((.7+Math.floor(beat/4)*.13)%1,.85,.45);
+        raveScreen.emissiveIntensity=.55+env*.9;
+        raveDonut.rotation.set(t*1.3,t*.9,0);
+      }
       if(beam&&!reduce.matches)beam.rotation.y=t*.9;
       clouds.forEach((c,i)=>{
         const a=i*.9+t*.006,rr=78+(i%3)*14;
@@ -527,8 +500,11 @@ window.PortfolioIsland={async create(S,opts){
   function updatePins(){
     if(pinList.hidden)return;
     const W=innerWidth,H=innerHeight,list=[];
+    // phones: with a case study open there's only a thin strip above the sheet, so show just its pin
+    const solo=narrow()&&openId;
     ORDER.forEach(id=>{
       const lm=LM[id],b=pins[id];
+      if(solo&&id!==openId){b.style.visibility='hidden';return;}
       pv.copy(lm.anchor).add(C);
       const dCam=pv.distanceTo(cam.position);
       pv.project(cam);
@@ -538,7 +514,7 @@ window.PortfolioIsland={async create(S,opts){
       list.push({b,x:(pv.x+1)/2*W,y:(1-pv.y)/2*H,d:dCam,w:b.offsetWidth||120,h:b.offsetHeight||44});
     });
     // keep every pin below the floating header and above the bottom buttons
-    const minY=(headerEl?headerEl.getBoundingClientRect().bottom:0)+10+12,maxY=H-84;
+    const minY=(headerEl?headerEl.getBoundingClientRect().bottom:0)+10+12,maxY=solo?H*.28-8:H-84;
     const fit=(p,y)=>clamp(y,minY+p.h,Math.max(minY+p.h,maxY));
     const clash=(p,y)=>placed.find(q=>Math.abs(q.x-p.x)<(q.w+p.w)/2+6&&Math.abs(q.y-y)<(q.h+p.h)/2+4);
     // nearest pins keep their spot; a pin that would cover another moves just above it, or below it near the header

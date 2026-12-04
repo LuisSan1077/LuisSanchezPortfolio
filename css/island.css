@@ -14,11 +14,16 @@
 .isl-pin[aria-current="true"] .n{background:#fff;color:var(--accent)}
 .isl-pin:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 7px #fff}
 @media (max-width:1000px){.isl-pin .t{max-width:190px;overflow:hidden;text-overflow:ellipsis}}
+/* short label: phones only */
+.isl-pin .s{display:none}
 @media (max-width:599px){
-  .isl-pin{padding:5px}
-  .isl-pin .n{width:32px;height:32px}
-  /* phones: number only on screen; the full name stays in the accessible name */
+  /* phones: a compact pill with a short name; the full name stays in the accessible name */
+  .isl-pin{gap:6px;min-height:34px;min-width:0;padding:3px 11px 3px 3px;border-width:1.5px;font-size:12.5px;
+    box-shadow:0 6px 16px -8px rgba(23,68,111,.55)}
+  .isl-pin::before{content:"";position:absolute;inset:-5px -3px}   /* 44px tall touch target */
+  .isl-pin .n{width:26px;height:26px;font-size:12.5px}
   .isl-pin .t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  .isl-pin .s{display:inline}
 }
 
 /* ---------- case-study panel: right side on desktop, bottom sheet on phones ---------- */
@@ -50,11 +55,6 @@
 .isl-steps h3{font-size:17px;margin-bottom:4px}
 .isl-steps p{font-size:14.5px;color:#555}
 .isl-steps .proof{margin-top:8px}
-.isl-roles{list-style:none;display:grid;gap:10px;margin-top:18px}
-.isl-roles li{border-left:3px solid var(--accent);padding:4px 0 4px 14px}
-.isl-role-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-.isl-roles b{font-size:15.5px}
-.isl-roles p{font-size:14px;color:#444;margin-top:2px}
 .isl-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px}
 .isl-nav a{gap:6px;font-weight:700;color:var(--accent);text-decoration:none;min-height:44px;display:flex;align-items:center;line-height:1.25}
 .isl-nav a:hover{text-decoration:underline}
