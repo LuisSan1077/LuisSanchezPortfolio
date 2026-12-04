@@ -417,15 +417,15 @@ window.PortfolioIsland={async create(S,opts){
     }else cam.setViewOffset(W,H,Math.min(520,W)/2*vo,0,W,H);
   }
 
-  function flyTo(toPos,toTarget,vo1,done){
+  function flyTo(toPos,toTarget,vo1,done,dur){
     const from={pos:cam.position.clone(),target:controls.target.clone(),vo};
     if(state==='fly'&&fl)from.target.copy(fl.cur);
-    fl={t0:performance.now(),u:0,from,toPos:toPos.clone(),toT:toTarget.clone(),vo1,done,cur:from.target.clone()};
+    fl={t0:performance.now(),dur:dur||1300,u:0,from,toPos:toPos.clone(),toT:toTarget.clone(),vo1,done,cur:from.target.clone()};
     state='fly';controls.enabled=false;controls.autoRotate=false;
     if(reduce.matches)flyStep(0,true);
   }
   function flyStep(dt,instant){
-    fl.u=instant?1:Math.min(1,(performance.now()-fl.t0)/1300);
+    fl.u=instant?1:Math.min(1,(performance.now()-fl.t0)/fl.dur);
     const e=easeIO(fl.u),f=fl.from;
     // move around the island on a cylinder so the camera never cuts through the hill
     const a0=Math.atan2(f.pos.z-C.z,f.pos.x-C.x),a1=Math.atan2(fl.toPos.z-C.z,fl.toPos.x-C.x);
@@ -636,6 +636,13 @@ window.PortfolioIsland={async create(S,opts){
       S.buoys.forEach(b=>b.visible=false);
       controls.enabled=false;controls.autoRotate=false;
       window.__islandHook=hook;
+    },
+    leave(){ // exit animation: pins and panel go, the camera pulls up and away from the island
+      if(!active)return;
+      hideHint();pinList.hidden=true;panel.hidden=true;openId=null;
+      const out=V(cam.position.x-C.x,0,cam.position.z-C.z).normalize();
+      const to=cam.position.clone().addScaledVector(out,28);to.y+=24;
+      flyTo(to,V(C.x,2,C.z),0,null,900);
     },
     exit(){
       active=false;state='off';window.__islandHook=null;arrived=false;pending=undefined;

@@ -306,6 +306,8 @@ body.island-mode{overflow:hidden}
 body.island-mode #bg{pointer-events:auto;touch-action:none}
 body.island-mode footer,body.island-mode .progress{display:none}
 #island{position:fixed;inset:0;z-index:3;pointer-events:none}
+.page-fade{position:fixed;inset:0;z-index:15;pointer-events:none;background:#F7FAFD;opacity:0;transition:opacity .55s ease}
+.page-fade.on{opacity:1;transition:opacity .6s cubic-bezier(.4,0,.6,1) .25s}
 .page.sailing{transition:opacity .45s ease,filter .45s ease;opacity:0;filter:blur(10px);pointer-events:none}
 .isl-loader{position:absolute;left:50%;bottom:calc(36px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(340px,calc(100% - 36px));
   padding:14px 20px 16px;border-radius:18px;background:rgba(255,255,255,.92);border:1px solid var(--line);box-shadow:0 14px 34px -18px rgba(23,68,111,.6);
@@ -325,6 +327,7 @@ body.island-mode footer,body.island-mode .progress{display:none}
 <script>document.documentElement.classList.add('js')</script>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="veil" aria-hidden="true"></div>
+<div class="page-fade" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -349,7 +352,6 @@ body.island-mode footer,body.island-mode .progress{display:none}
         <li><a href="#home" data-nav="home">Home</a></li>
         <li><a href="#experience" data-nav="experience">Experience</a></li>
         <li><a href="#island" data-nav="portfolio">Portfolio</a></li>
-        <li><a href="#skills" data-nav="skills">Skills</a></li>
         <li><a href="#contact" data-nav="contact">Contact</a></li>
       </ul>
     </nav>
@@ -411,21 +413,6 @@ body.island-mode footer,body.island-mode .progress{display:none}
     </div>
   </div></section>
 
-  <section class="band" id="skills"><div class="wrap grid g2" style="gap:56px">
-    <div data-reveal><h2 style="margin-bottom:26px">At a Glance</h2>
-      <div class="grid g2 metrics" style="gap:14px">
-        <div class="metric"><b data-count>3</b><small>Product and analyst internships</small></div>
-        <div class="metric"><b data-count>3.81</b><small>Cumulative GPA at FSU</small></div>
-        <div class="metric"><b data-count>2</b><small>B.S. degrees: Economics and IT</small></div>
-        <div class="metric"><b data-count>2</b><small>Research works: AMIA 2025 abstract, IEEE ICHI 2027 paper under review</small></div>
-      </div></div>
-    <div data-reveal style="--d:.12s"><h2 style="margin-bottom:26px">Skills &amp; Tools</h2>
-      <div class="tags" data-stagger><span class="tag">Customer interviews</span><span class="tag">Jobs-to-be-Done</span><span class="tag">Competitive analysis</span><span class="tag">Prototyping</span><span class="tag">SQL / MySQL</span><span class="tag">Python (Pandas, NumPy)</span><span class="tag">R</span><span class="tag">SAS</span><span class="tag">Tableau</span><span class="tag">Power BI</span><span class="tag">Excel</span><span class="tag">HTML / CSS / JavaScript</span><span class="tag">C++</span><span class="tag">Jupyter</span></div>
-      <div class="badges" style="margin-top:24px">
-        <div class="badge"><svg class="i"><use href="#i-award"/></svg><div>CFI BIDA®<span>Business Intelligence &amp; Data Analyst</span></div></div>
-        <div class="badge"><svg class="i"><use href="#i-award"/></svg><div>Codecademy<span>Learn SQL · Learn Python 3</span></div></div>
-      </div></div>
-  </div></section>
 
   <section id="contact"><div class="wrap grid g2" style="align-items:center;gap:40px">
     <div class="card tilt" data-reveal="left"><div class="kicker">Recognition</div>
@@ -462,7 +449,7 @@ body.island-mode footer,body.island-mode .progress{display:none}
         <label><input type="radio" name="expf" id="expf-lead" value="lead"> Research &amp; Leadership</label>
         <hr>
         <b>Jump to:</b>
-        <a href="#work-history">Work History</a><a href="#education">Education</a><a href="#certifications">Certifications</a>
+        <a href="#work-history">Work History</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#certifications">Certifications</a>
       </div>
       <div class="legend">Newest roles first.</div>
     </aside>
@@ -538,6 +525,19 @@ body.island-mode footer,body.island-mode .progress{display:none}
         </div>
 
       </div>
+    </div>
+  </div></section>
+
+  <section id="skills"><div class="wrap grid g2" style="gap:56px">
+    <div data-reveal><h2 style="margin-bottom:26px">At a Glance</h2>
+      <div class="grid g2 metrics" style="gap:14px">
+        <div class="metric"><b data-count>3</b><small>Product and analyst internships</small></div>
+        <div class="metric"><b data-count>3.81</b><small>Cumulative GPA at FSU</small></div>
+        <div class="metric"><b data-count>2</b><small>B.S. degrees: Economics and IT</small></div>
+        <div class="metric"><b data-count>2</b><small>Research works: AMIA 2025 abstract, IEEE ICHI 2027 paper under review</small></div>
+      </div></div>
+    <div data-reveal style="--d:.12s"><h2 style="margin-bottom:26px">Skills &amp; Tools</h2>
+      <div class="tags" data-stagger><span class="tag">Customer interviews</span><span class="tag">Jobs-to-be-Done</span><span class="tag">Competitive analysis</span><span class="tag">Prototyping</span><span class="tag">SQL / MySQL</span><span class="tag">Python (Pandas, NumPy)</span><span class="tag">R</span><span class="tag">SAS</span><span class="tag">Tableau</span><span class="tag">Power BI</span><span class="tag">Excel</span><span class="tag">HTML / CSS / JavaScript</span><span class="tag">C++</span><span class="tag">Jupyter</span></div>
     </div>
   </div></section>
 
@@ -709,7 +709,8 @@ body.island-mode footer,body.island-mode .progress{display:none}
   const navLinks=[...document.querySelectorAll('nav a[data-nav]')];
   const ISL_IDS=['techno','nlp','senti','charts','harbor'];
   const Isle={supported:false,ready:false,api:null,loading:null,want:null};
-  let currentPage='home';
+  let currentPage='home',leavingIsland=false;
+  const pageFade=document.querySelector('.page-fade');
   function route(){
     let id=(location.hash||'#home').slice(1);
     const toIsland=id==='island'||ISL_IDS.includes(id);
@@ -719,12 +720,23 @@ body.island-mode footer,body.island-mode .progress{display:none}
     const page=target?(target.classList.contains('page')?target:target.closest('.page')):null;
     const show=page||document.getElementById('home');
     const prev=currentPage;
+    if(leavingIsland)return; // picked up when the exit animation ends
+    if(prev==='island'&&show.id!=='island'&&Isle.api&&!reduce.matches){
+      // leaving the island: the camera pulls away while the screen dips to white, then the new page fades in
+      leavingIsland=true;viewToggle.hidden=true;islDock.hidden=true;
+      pageFade.classList.add('on');Isle.api.leave();
+      setTimeout(()=>{
+        exitIsland();currentPage='leaving';leavingIsland=false;route();
+        requestAnimationFrame(()=>requestAnimationFrame(()=>pageFade.classList.remove('on')));
+      },880);
+      return;
+    }
     const fade=show.id==='island'&&prev==='home'&&!reduce.matches;
     pages.forEach(p=>p.hidden=(p!==show&&!(fade&&p.id==='home')));
     currentPage=show.id;
     navLinks.forEach(a=>{
       const n=a.dataset.nav;
-      a.classList.toggle('active', n===id || (n===show.id && !['skills','contact'].includes(id)) || (n==='portfolio'&&show.id==='island'));
+      a.classList.toggle('active', n===id || (n===show.id && id!=='contact') || (n==='portfolio'&&show.id==='island'));
     });
     if(show.id==='island'){
       Isle.want=ISL_IDS.includes(id)?id:null;
@@ -1103,7 +1115,7 @@ body.island-mode footer,body.island-mode .progress{display:none}
     islTrack=islPage.querySelector('.isl-track'),islFill=islPage.querySelector('.isl-fill'),islDock=islPage.querySelector('.isl-dock');
   const viewToggle=document.getElementById('view-toggle'),backIsland=document.querySelector('.back-island');
   // [file, approximate size in bytes, used for the progress bar when the server compresses the response]
-  const ISL_FILES=[['vendor/OrbitControls.js',26542],['css/island.css',6505],['js/island.js',34134]];
+  const ISL_FILES=[['vendor/OrbitControls.js',26542],['css/island.css',6505],['js/island.js',34533]];
   function islProgress(f){
     f=clamp(f,0,1);islFill.style.transform=`scaleX(${f.toFixed(3)})`;islTrack.setAttribute('aria-valuenow',String(Math.round(f*100)));
   }

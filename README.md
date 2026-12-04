@@ -9,7 +9,7 @@
 ## What's inside
 
 - **How I build products:** discovery and research, strategy and roadmapping, delivery and metrics.
-- **Work history:** product manager and business analyst internships, undergraduate research and a tech fellowship.
+- **Experience and skills:** product manager and business analyst internships, undergraduate research and a tech fellowship, plus skills, tools, education and certifications, all on one page.
 - **Projects and case studies:** [Techno Blockz](https://luissan1077.github.io/TechnoBlockz.github.io/), NLP for social determinants of health, a [review sentiment visualizer](https://github.com/LuisSan1077/Review-Sentiment-analyzer) and recreated published charts.
 - **Portfolio Island:** the Portfolio link sails the hero boat out to a low-poly island. Each of its five landmarks opens a case study. The **List** view shows the same work as plain cards.
 
