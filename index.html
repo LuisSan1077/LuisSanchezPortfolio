@@ -161,7 +161,8 @@ section.band::before,.page-hero::before{content:"";position:absolute;inset:0;z-i
 .exp-layout{grid-template-columns:240px 1fr;gap:44px;align-items:start}
 aside.filters-box{position:sticky;top:100px}
 .fbox{border:2px solid var(--ink);padding:18px;font-size:14px;background:rgba(255,255,255,.88);border-radius:var(--r);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.fbox b{display:block;margin-bottom:8px}
+.fbox b,.fbox legend{display:block;margin-bottom:8px;font-weight:700;padding:0}
+.fbox fieldset{border:0;margin:0;padding:0;min-width:0}
 .fbox input{accent-color:var(--accent)}
 .fbox label{display:flex;gap:10px;align-items:center;cursor:pointer;padding:3px 0}
 .fbox hr{margin:12px 0;border:0;border-top:1px solid #ccc}
@@ -177,7 +178,7 @@ aside.filters-box{position:sticky;top:100px}
 .role-head{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;margin-bottom:16px}
 .orgbox{width:64px;height:64px;border:2px solid var(--ink);border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:12px;text-align:center;line-height:1.1;background:#fff;padding:4px}
 .date{font:700 12px var(--mono);border:1px solid var(--accent);color:var(--accent);padding:4px 10px;white-space:nowrap;border-radius:999px;background:#fff}
-.role-body{display:grid;grid-template-columns:1.5fr 1fr;gap:26px}
+.role-body{display:grid;grid-template-columns:1.5fr 1fr;gap:26px;align-items:start}
 .role-body>*{min-width:0}
 .role p.sum{font-size:15px;margin-bottom:12px}
 .meta{color:var(--mid);font-size:14px}
@@ -191,6 +192,11 @@ ul.bul li::marker{color:var(--accent)}
 .related{font-size:13px;font-weight:700;color:var(--accent);display:inline-block;margin-top:10px;cursor:pointer;text-decoration:none}
 .edu{display:flex;gap:18px;align-items:flex-start}
 .edu .meta{margin-bottom:4px}
+/* At a Glance: compact strip in the Experience header */
+.glance{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}
+.glance .metric{padding:16px 12px}
+.glance .metric b{font-size:clamp(30px,3.2vw,42px);margin-bottom:4px}
+.glance .metric small{font-size:12.5px;line-height:1.35}
 .badges{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .badge{border:2px solid #9A9A9A;border-left:6px solid var(--accent);background:#fff;padding:12px 14px;font-size:14px;font-weight:700;display:flex;gap:12px;align-items:center;border-radius:12px}
 .badge svg{color:var(--accent);width:22px;height:22px}
@@ -264,10 +270,16 @@ dialog img{display:block;width:100%;height:auto;max-height:80vh;object-fit:conta
   .hero-grid{gap:26px}
   .metrics{grid-template-columns:1fr 1fr!important}
   .hero-cta{text-align:left!important}
-  .fbox{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
-  .fbox b{width:100%;margin:0}
-  .fbox hr{width:100%;margin:8px 0}
-  .legend{display:none}
+  .fbox{border:0;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .fbox fieldset{display:flex;flex-wrap:wrap;gap:8px}
+  .fbox legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .fbox label{position:relative;padding:0 16px;min-height:44px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-weight:700;font-size:13px}
+  .fbox label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+  .fbox label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
+  .fbox label input{position:absolute;opacity:0;pointer-events:none}
+  .fbox hr,.fbox .jump,.legend{display:none}
+  .glance{grid-template-columns:1fr 1fr}
+  .exp-layout{gap:24px}
 }
 @media (max-width:620px){
   header.site{top:calc(env(safe-area-inset-top,0px) + 8px)}
@@ -289,6 +301,10 @@ dialog img{display:block;width:100%;height:auto;max-height:80vh;object-fit:conta
   .timeline{padding-left:30px}.timeline::before,.timeline::after{left:6px}.role::before{left:-32px}
   .card{padding:20px}
   .pcard{padding:8px}
+  .page-hero{padding-block:132px 36px}
+  .page-hero .lead{font-size:17px}
+  .glance{gap:8px;margin-top:22px}
+  .glance .metric{padding:12px 8px}
   .headshot{width:150px}
   .hero-stage{padding-top:128px}
   .hero-lead{font-size:19px}
@@ -435,27 +451,47 @@ body.island-mode footer,body.island-mode .progress{display:none}
 
 <!-- ======================= EXPERIENCE ======================= -->
 <div class="page" id="experience" hidden>
-  <div class="page-hero"><div class="wrap grid split" style="grid-template-columns:2fr 1fr;align-items:end">
+  <div class="page-hero"><div class="wrap">
     <div data-reveal><div class="kicker">Experience</div><h1 class="grad" style="font-size:clamp(44px,6.6vw,84px)">Where I’ve Built, Led &amp; Learned</h1><p class="lead" style="margin:0">Three internships in product management and business analysis, plus research and teaching roles. Each one added a skill I use to build better products.</p></div>
-    <div class="hero-cta" style="text-align:right;--d:.15s" data-reveal><a class="btn solid" href="Luis_Sanchez_Resume.pdf" target="_blank" rel="noopener">Download Full Résumé (PDF)</a></div>
+    <div class="glance" data-reveal style="--d:.12s" role="list" aria-label="At a glance">
+      <div class="metric" role="listitem"><b data-count>3</b><small>Product and analyst internships</small></div>
+      <div class="metric" role="listitem"><b>3.81</b><small>Cumulative GPA at FSU</small></div>
+      <div class="metric" role="listitem"><b data-count>2</b><small>B.S. degrees: Economics and IT</small></div>
+      <div class="metric" role="listitem"><b data-count>2</b><small>Research works: AMIA 2025 abstract, IEEE ICHI 2027 paper under review</small></div>
+    </div>
   </div></div>
 
   <section style="padding-top:20px"><div class="wrap grid exp-layout">
     <aside class="filters-box">
       <div class="fbox">
-        <b>Show:</b>
+        <fieldset><legend>Show:</legend>
         <label><input type="radio" name="expf" id="expf-all" value="all" checked> All Experience</label>
         <label><input type="radio" name="expf" id="expf-intern" value="intern"> Internships</label>
         <label><input type="radio" name="expf" id="expf-lead" value="lead"> Research &amp; Leadership</label>
+        </fieldset>
         <hr>
-        <b>Jump to:</b>
-        <a href="#work-history">Work History</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#certifications">Certifications</a>
+        <div class="jump" role="navigation" aria-label="Jump to"><b>Jump to:</b>
+        <a href="#work-history">Work History</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#certifications">Certifications</a></div>
       </div>
-      <div class="legend">Newest roles first.</div>
+      <div class="legend">Current roles first, then newest.</div>
     </aside>
     <div>
       <h2 style="margin-bottom:28px" id="work-history" data-reveal>Work History</h2>
       <div class="timeline">
+
+        <div class="role card" data-type="lead" data-reveal>
+          <div class="role-head"><div class="orgbox">FSU</div><div><div class="kicker" style="margin:0">Research</div><h3 style="font-size:21px">Undergraduate Researcher</h3><div class="meta">FSU eHealth Lab · Tallahassee, FL</div></div><span class="date">Sep 2024 – Present</span></div>
+          <div class="role-body"><div>
+            <p class="sum">Applying natural language processing to make healthcare predictions fairer.</p>
+            <ul class="bul">
+              <li>Annotate social determinants of health (SDoH) data to improve the preprocessing pipeline for NLP models.</li>
+              <li>Tune hyperparameters of machine learning models, including BERT, RoBERTa, and GPT-4o, to improve predictive accuracy.</li>
+              <li>Co-author of the full paper “Context-Aware Extraction of Social Determinants of Health from Pediatric Transplant Social Work Notes,” under review at IEEE ICHI 2027.</li>
+              <li>Co-author of an abstract accepted to the 2025 AMIA Symposium, contributing to research design, annotation, and clinical relevance validation.</li>
+            </ul>
+            <div class="tags"><span class="tag">NLP</span><span class="tag">BERT / RoBERTa</span><span class="tag">Python</span><span class="tag">Research</span></div></div>
+            <div class="side"><h4>Research poster</h4><button class="frame" data-img="poster" data-cap="UROP research poster, FSU eHealth Lab" aria-label="Enlarge research poster"><img src="img/poster.webp" width="1400" height="1050" loading="lazy" decoding="async" data-same="poster" alt="Research poster"></button><a class="related" href="#case-study">→ Read the case study</a></div></div>
+        </div>
 
         <div class="role card" data-type="intern" data-reveal>
           <div class="role-head"><div class="orgbox">Capital One</div><div><div class="kicker" style="margin:0">Internship · Product</div><h3 style="font-size:21px">Product Manager Intern (PDIP)</h3><div class="meta">Capital One · McLean, VA</div></div><span class="date">Jun 2026 – Aug 2026</span></div>
@@ -497,20 +533,6 @@ body.island-mode footer,body.island-mode .progress{display:none}
             <div class="side"><h4>Highlight</h4><p>Explained technical ideas clearly to beginners, the same skill a PM uses with every stakeholder.</p></div></div>
         </div>
 
-        <div class="role card" data-type="lead" data-reveal>
-          <div class="role-head"><div class="orgbox">FSU</div><div><div class="kicker" style="margin:0">Research</div><h3 style="font-size:21px">Undergraduate Researcher</h3><div class="meta">FSU eHealth Lab · Tallahassee, FL</div></div><span class="date">Sep 2024 – Present</span></div>
-          <div class="role-body"><div>
-            <p class="sum">Applying natural language processing to make healthcare predictions fairer.</p>
-            <ul class="bul">
-              <li>Annotate social determinants of health (SDoH) data to improve the preprocessing pipeline for NLP models.</li>
-              <li>Tune hyperparameters of machine learning models, including BERT, RoBERTa, and GPT-4o, to improve predictive accuracy.</li>
-              <li>Co-author of the full paper “Context-Aware Extraction of Social Determinants of Health from Pediatric Transplant Social Work Notes,” under review at IEEE ICHI 2027.</li>
-              <li>Co-author of an abstract accepted to the 2025 AMIA Symposium, contributing to research design, annotation, and clinical relevance validation.</li>
-            </ul>
-            <div class="tags"><span class="tag">NLP</span><span class="tag">BERT / RoBERTa</span><span class="tag">Python</span><span class="tag">Research</span></div></div>
-            <div class="side"><h4>Research poster</h4><button class="frame" data-img="poster" data-cap="UROP research poster, FSU eHealth Lab" aria-label="Enlarge research poster"><img src="img/poster.webp" width="1400" height="1050" loading="lazy" decoding="async" data-same="poster" alt="Research poster"></button><a class="related" href="#case-study">→ Read the case study</a></div></div>
-        </div>
-
         <div class="role card" data-type="intern" data-reveal>
           <div class="role-head"><div class="orgbox">AB7</div><div><div class="kicker" style="margin:0">Internship · Product</div><h3 style="font-size:21px">Product Manager Intern</h3><div class="meta">AB7 Groupe · Weston, FL</div></div><span class="date">May 2024 – Aug 2024</span></div>
           <div class="role-body"><div>
@@ -521,25 +543,17 @@ body.island-mode footer,body.island-mode .progress{display:none}
               <li>Analyzed market trends and recommended product positioning and digital marketing changes that increased e-commerce sales and social media engagement over three months.</li>
             </ul>
             <div class="tags"><span class="tag">Python</span><span class="tag">Web scraping</span><span class="tag">Market analysis</span></div></div>
-            <div class="side"><h4>Highlight</h4><p>Combined review sentiment and competitor pricing data to guide product decisions.</p><a class="related" href="#portfolio">→ Related portfolio piece</a></div></div>
+            <div class="side"><h4>Highlight</h4><p>Combined review sentiment and competitor pricing data to guide product decisions.</p><a class="related" href="#senti">→ Review sentiment visualizer</a></div></div>
         </div>
 
       </div>
     </div>
   </div></section>
 
-  <section id="skills"><div class="wrap grid g2" style="gap:56px">
-    <div data-reveal><h2 style="margin-bottom:26px">At a Glance</h2>
-      <div class="grid g2 metrics" style="gap:14px">
-        <div class="metric"><b data-count>3</b><small>Product and analyst internships</small></div>
-        <div class="metric"><b data-count>3.81</b><small>Cumulative GPA at FSU</small></div>
-        <div class="metric"><b data-count>2</b><small>B.S. degrees: Economics and IT</small></div>
-        <div class="metric"><b data-count>2</b><small>Research works: AMIA 2025 abstract, IEEE ICHI 2027 paper under review</small></div>
-      </div></div>
-    <div data-reveal style="--d:.12s"><h2 style="margin-bottom:26px">Skills &amp; Tools</h2>
-      <div class="tags" data-stagger><span class="tag">Customer interviews</span><span class="tag">Jobs-to-be-Done</span><span class="tag">Competitive analysis</span><span class="tag">Prototyping</span><span class="tag">SQL / MySQL</span><span class="tag">Python (Pandas, NumPy)</span><span class="tag">R</span><span class="tag">SAS</span><span class="tag">Tableau</span><span class="tag">Power BI</span><span class="tag">Excel</span><span class="tag">HTML / CSS / JavaScript</span><span class="tag">C++</span><span class="tag">Jupyter</span></div>
-    </div>
-  </div></section>
+  <section id="skills"><div class="wrap"><div class="panel" data-reveal>
+    <h2 style="margin-bottom:26px">Skills &amp; Tools</h2>
+    <div class="tags" data-stagger><span class="tag">Customer interviews</span><span class="tag">Jobs-to-be-Done</span><span class="tag">Competitive analysis</span><span class="tag">Prototyping</span><span class="tag">SQL / MySQL</span><span class="tag">Python (Pandas, NumPy)</span><span class="tag">R</span><span class="tag">SAS</span><span class="tag">Tableau</span><span class="tag">Power BI</span><span class="tag">Excel</span><span class="tag">HTML / CSS / JavaScript</span><span class="tag">C++</span><span class="tag">Jupyter</span></div>
+  </div></div></section>
 
   <section class="band"><div class="wrap grid g2" style="gap:40px">
     <div id="education" data-reveal><h2 style="margin-bottom:22px">Education</h2>
