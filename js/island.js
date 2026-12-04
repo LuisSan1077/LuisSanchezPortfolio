@@ -537,14 +537,18 @@ window.PortfolioIsland={async create(S,opts){
       if(!on)return;
       list.push({b,x:(pv.x+1)/2*W,y:(1-pv.y)/2*H,d:dCam,w:b.offsetWidth||120,h:b.offsetHeight||44});
     });
-    // nearest pins keep their spot; a pin that would cover another is lifted above it
+    // keep every pin below the floating header and above the bottom buttons
+    const minY=(headerEl?headerEl.getBoundingClientRect().bottom:0)+10+12,maxY=H-84;
+    const fit=(p,y)=>clamp(y,minY+p.h,Math.max(minY+p.h,maxY));
+    const clash=(p,y)=>placed.find(q=>Math.abs(q.x-p.x)<(q.w+p.w)/2+6&&Math.abs(q.y-y)<(q.h+p.h)/2+4);
+    // nearest pins keep their spot; a pin that would cover another moves just above it, or below it near the header
     list.sort((a,b)=>a.d-b.d);placed.length=0;
     list.forEach(p=>{
-      let y=p.y;
-      for(let guard=0;guard<6;guard++){
-        const hit=placed.find(q=>Math.abs(q.x-p.x)<(q.w+p.w)/2+6&&Math.abs(q.y-y)<(q.h+p.h)/2+4);
-        if(!hit)break;
-        y=hit.y-(hit.h+p.h)/2-6;
+      let y=fit(p,p.y);
+      for(let guard=0;guard<8;guard++){
+        const hit=clash(p,y);if(!hit)break;
+        const up=hit.y-(hit.h+p.h)/2-6,down=hit.y+(hit.h+p.h)/2+6;
+        y=(up-p.h>=minY&&!clash(p,up))?up:(clash(p,down)&&up-p.h>=minY?up:fit(p,down));
       }
       p.y=y;placed.push(p);
       p.b.style.transform=`translate3d(${p.x.toFixed(1)}px,${y.toFixed(1)}px,0) translate(-50%,calc(-100% - 12px))`;
@@ -625,9 +629,9 @@ window.PortfolioIsland={async create(S,opts){
       camFrom.copy(cam.position);cam.getWorldDirection(tmp);lookFrom.copy(cam.position).addScaledVector(tmp,20);
       startOff.copy(cam.position).sub(S.boat.position);enterT0=performance.now();
       // first view: low over the water, from the side the boat sails in on (not a bird's-eye view)
-      ovTarget.set(C.x,2.6,C.z);
+      ovTarget.set(C.x,4.6,C.z);   // aim a little above the island so it sits lower, leaving room for the pins
       const az=Math.atan2(P0.z-C.z,P0.x-C.x)+dirS*.35;
-      poseAround(ovTarget,az,narrow()?72:54,1.24,ovPos);
+      poseAround(ovTarget,az,narrow()?74:60,1.22,ovPos);
       cam.far=700;cam.updateProjectionMatrix();
       S.buoys.forEach(b=>b.visible=false);
       controls.enabled=false;controls.autoRotate=false;
