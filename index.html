@@ -618,6 +618,22 @@ body.island-mode footer,body.island-mode .progress{display:none}
           <a class="go" href="https://github.com/LuisSan1077/Rave.exe" target="_blank" rel="noopener">See the code →</a>
         </div>
       </article>
+      <article class="card pcard" data-cat="people communication information technology" data-reveal style="--d:.12s"><button class="frame" data-img="sunwick" data-cap="Sunwick: the Kindler opens a Reliquary mid-fight on the Tallow Steppe at dusk" aria-label="Enlarge Sunwick screenshot"><img src="img/sunwick.webp" width="1040" height="650" loading="lazy" decoding="async" alt="Sunwick: a red-hooded hero on a dirt path at dusk, firing at shadowy enemies beside an opened treasure chest, with damage numbers, a giant candle tower and a brass dome around her"></button>
+        <div class="body">
+          <div class="kicker" style="margin:0">Product · Game · In alpha</div>
+          <h3>Sunwick: A Roguelite Where the Sun Is a Candle</h3>
+          <p class="desc">A third-person roguelite shooter made in Godot. The sun is a candle that is burning down: you fight through five hand-built worlds, stack items from chests, and relight each world's Beacon while its guardian tries to snuff it out, up to a final boss at the top of the world. It has five heroes who each play differently, narrated cutscenes, original music, and difficulty that rises the longer you take. It is now in a friends-only alpha, with a Roblox co-op version in progress.</p>
+          <dl class="facts">
+            <dt>My role</dt><dd>Creator and product owner. I set the concept and the story, decided what each of 14 milestones would add, chose the art direction, approved every generated character model, played every build, and turned each playtest into a prioritized list of fixes. The game was built with AI coding and 3D tools working from those briefs.</dd>
+            <dt>Main challenges</dt><dd>Keeping a large game coherent as it grew: every milestone had to add something without breaking what players already liked. Playtests kept showing that bosses were too hard or too dull, that a hero's attack could not reach one boss, or that props clipped through buildings. I answered with automated checks: a bot sweep that plays every world with every hero, a test of all 25 hero-versus-boss pairings, and a clipping finder, all of which must pass before a build ships.</dd>
+            <dt>Skills I built</dt><dd><b>Technical:</b> Godot 4 and GDScript, generated 3D models (Meshy and Tripo) rigged and animated for a game, automated testing, and exporting builds for Windows and the web.<br><b>Soft skills:</b> writing briefs precise enough to build from, scoping milestones, and deciding what to cut after watching people play.</dd>
+            <dt>How it prepares me</dt><dd>This is the longest product cycle I have run: a vision, a roadmap of milestones, a backlog fed by playtests, and quality gates before each release. The alpha with real testers, an in-game bug report button and a public site is the step from building for myself to shipping to users.</dd>
+          </dl>
+          <div class="comps"><span>Demonstrates</span><span class="comp">Working with People</span><span class="comp">Communicating Effectively</span><span class="comp">Managing Information</span><span class="comp">Applying Technology</span></div>
+          <div class="tags"><span class="tag">Product direction</span><span class="tag">Game design</span><span class="tag">Godot 4</span><span class="tag">Roadmapping</span><span class="tag">Playtesting</span><span class="tag">Automated testing</span></div>
+          <a class="go" href="https://luissan1077.github.io/sunwick/" target="_blank" rel="noopener">Visit the game's site →</a>
+        </div>
+      </article>
       <article class="card pcard" data-cat="communication information technology" data-reveal><button class="frame" data-img="sentiment" data-cap="Review Sentiment Visualizer: the web app built after the internship" aria-label="Enlarge Review Sentiment Visualizer screenshot"><img src="img/sentiment.webp" width="960" height="600" loading="lazy" decoding="async" alt="Review Sentiment Visualizer web app showing review counts, average sentiment and a sentiment-by-star-rating chart"></button>
         <div class="body">
           <div class="kicker" style="margin:0">Product · Data · AB7 Groupe</div>
@@ -739,7 +755,7 @@ body.island-mode footer,body.island-mode .progress{display:none}
   // Portfolio has two views: the 3D island (#island, or a landmark such as #techno) and the list (#list = #portfolio).
   const pages=[...document.querySelectorAll('.page')];
   const navLinks=[...document.querySelectorAll('nav a[data-nav]')];
-  const ISL_IDS=['techno','nlp','senti','charts','rave'];
+  const ISL_IDS=['techno','nlp','senti','charts','rave','sunwick'];
   const Isle={supported:false,ready:false,api:null,loading:null,want:null};
   let currentPage='home',leavingIsland=false;
   const pageFade=document.querySelector('.page-fade');

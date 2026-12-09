@@ -11,11 +11,11 @@
 (function(){
 'use strict';
 
-const ORDER=['techno','nlp','senti','charts','rave'];
+const ORDER=['techno','nlp','senti','charts','rave','sunwick'];
 const NAMES={techno:'Techno Blockz',nlp:'NLP for Social Determinants of Health',
-  senti:'Review Sentiment Visualizer',charts:'Recreating Published Charts',rave:'RAVE.EXE'};
+  senti:'Review Sentiment Visualizer',charts:'Recreating Published Charts',rave:'RAVE.EXE',sunwick:'Sunwick'};
 // short labels for the pins on phones, where the full names don't fit
-const SHORT={techno:'Techno Blockz',nlp:'NLP Research',senti:'Sentiment',charts:'Charts',rave:'RAVE.EXE'};
+const SHORT={techno:'Techno Blockz',nlp:'NLP Research',senti:'Sentiment',charts:'Charts',rave:'RAVE.EXE',sunwick:'Sunwick'};
 
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -76,6 +76,9 @@ function buildContent(){
   });
   // 5. RAVE.EXE, plus its measured results as stat tiles
   C.rave=projectContent('RAVE.EXE',()=>({stats:[['0.23%','Worst tempo error across 12 test tempos'],['110 ms','To analyze a full 3:36 song']].map(([v,t])=>{
+    const m=el('div','metric');m.append(el('b',null,v),el('small',null,t));return m;})}));
+  // 6. Sunwick, with its scale as stat tiles
+  C.sunwick=projectContent('Sunwick',()=>({stats:[['14','Milestones planned, built and playtested'],['25','Hero-versus-boss pairings checked on every build']].map(([v,t])=>{
     const m=el('div','metric');m.append(el('b',null,v),el('small',null,t));return m;})}));
   return C;
 }
@@ -262,6 +265,31 @@ window.PortfolioIsland={async create(S,opts){
     g.add(mesh(new T.CylinderGeometry(.75,.75,.18,10),flat(COL.accent),-.3,1.25,2.4));
     g.add(mesh(new T.CylinderGeometry(.1,.1,1.15,6),flat(COL.ink),-.3,.6,2.4));
     g.add(mesh(new T.CylinderGeometry(.55,.55,.08,10),flat(COL.ink),-.3,.04,2.4));
+  }
+  // 6. Sunwick: the game's Beacon on the western knoll. A stepped stone plinth, a brass bowl and a great
+  //    dripping candle whose flame flickers; four little lamps ring it
+  const sunFlames=[];
+  {
+    const x=-9.6,z=1.6;
+    const g=landmark('sunwick',x,z,{hitGeo:new T.CylinderGeometry(2.6,3,8.4,10),hitY:3.4,labelY:8.6,focusY:3.6,dist:24,elev:.34,radial:false});
+    g.rotation.y=-.9;
+    const STONE=0xC9B79A,STONE_D=0xA8977B,BRASS=0xB98A3C,WAX=0xF3E6CF;
+    g.add(mesh(new T.CylinderGeometry(2.3,2.6,.5,8),flat(STONE_D),0,.1,0));
+    g.add(mesh(new T.CylinderGeometry(1.75,2.05,.5,8),flat(STONE),0,.6,0));
+    g.add(mesh(new T.CylinderGeometry(1.05,1.25,1.3,8),flat(STONE_D),0,1.45,0));
+    g.add(mesh(new T.CylinderGeometry(1.55,.9,.55,10),flat(BRASS,{metalness:.5,roughness:.45}),0,2.35,0));  // bowl
+    g.add(mesh(new T.CylinderGeometry(.62,.7,2.8,10),flat(WAX),0,4.0,0));                                  // candle
+    [[.5,.2,3.5],[-.45,.3,4.1],[.12,-.6,3.2],[-.25,-.5,4.6]].forEach(([dx,dz,dy])=>g.add(mesh(new T.CylinderGeometry(.11,.07,.9,6),flat(WAX),dx,dy,dz)));  // drips
+    g.add(mesh(new T.CylinderGeometry(.04,.04,.35,5),flat(COL.ink),0,5.55,0));                             // wick
+    const outer=new T.MeshStandardMaterial({color:0xFFB347,emissive:0xFF8A1F,emissiveIntensity:1.1,flatShading:true,transparent:true,opacity:.9});
+    const inner=new T.MeshStandardMaterial({color:0xFFF3C4,emissive:0xFFE9A0,emissiveIntensity:1.3,flatShading:true});
+    const f1=mesh(new T.ConeGeometry(.42,1.4,7),outer,0,6.35,0),f2=mesh(new T.ConeGeometry(.22,.8,6),inner,0,6.1,0);
+    g.add(f1,f2);sunFlames.push(f1,f2);
+    for(let k=0;k<4;k++){
+      const a=k*Math.PI/2+Math.PI/4,lx=Math.cos(a)*2.9,lz=Math.sin(a)*2.9;
+      g.add(box(.1,1.4,.1,COL.ink,lx,.7,lz));
+      g.add(mesh(new T.OctahedronGeometry(.22,0),flat(0xFFF3C4,{emissive:0xFFB347,emissiveIntensity:.9}),lx,1.55,lz));
+    }
   }
   progress(.6);await nextFrame();
 
@@ -488,6 +516,8 @@ window.PortfolioIsland={async create(S,opts){
       djPanels.forEach((m,i)=>{m.emissiveIntensity=reduce.matches?.9:(i===step?.35+env*2.4:.3);});
       // RAVE.EXE: the chrome donut spins on the blue screen
       if(!reduce.matches)raveDonut.rotation.set(t*1.3,t*.9,0);
+      // Sunwick: the Beacon's flame flickers
+      if(!reduce.matches)sunFlames.forEach((m,i)=>{const k=1+.12*Math.sin(t*9.3+i*1.7)+.07*Math.sin(t*15.1+i);m.scale.set(1,k,1);m.rotation.y=t*.6*(i?-1:1);});
       if(beam&&!reduce.matches)beam.rotation.y=t*.9;
       clouds.forEach((c,i)=>{
         const a=i*.9+t*.006,rr=78+(i%3)*14;
