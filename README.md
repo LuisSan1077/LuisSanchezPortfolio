@@ -10,7 +10,7 @@
 
 - **How I build products:** discovery and research, strategy and roadmapping, delivery and metrics.
 - **Experience and skills:** product manager and business analyst internships, undergraduate research and a tech fellowship, plus skills, tools, education and certifications, all on one page.
-- **Projects and case studies:** [Techno Blockz](https://luissan1077.github.io/TechnoBlockz.github.io/), [RAVE.EXE](https://luissan1077.github.io/Rave.exe/) (a beat-synced music visualizer), NLP for social determinants of health, Chroma Kei (an anime boss-rush brawler in development), a [review sentiment visualizer](https://github.com/LuisSan1077/Review-Sentiment-analyzer) and recreated published charts.
+- **Projects and case studies:** [Techno Blockz](https://luissan1077.github.io/TechnoBlockz.github.io/), [RAVE.EXE](https://luissan1077.github.io/Rave.exe/) (a beat-synced music visualizer), NLP for social determinants of health, [Chroma Kei](https://chromakei.pages.dev/) (an anime boss-rush brawler in development), a [review sentiment visualizer](https://github.com/LuisSan1077/Review-Sentiment-analyzer) and recreated published charts.
 - **Contact:** its own page with email, LinkedIn and GitHub.
 - **Portfolio Island:** the Portfolio link sails the hero boat out to a low-poly island. Each of its six landmarks opens a case study. The **List** view shows the same work as plain cards.
 
