@@ -266,34 +266,29 @@ window.PortfolioIsland={async create(S,opts){
     g.add(mesh(new T.CylinderGeometry(.1,.1,1.15,6),flat(COL.ink),-.3,.6,2.4));
     g.add(mesh(new T.CylinderGeometry(.55,.55,.08,10),flat(COL.ink),-.3,.04,2.4));
   }
-  // 6. Chroma Kei: the old television from the game's site on the western knoll. The screen steps through
-  //    the nine stolen colours, and the set jolts as if somebody had just hit it
+  // 6. Chroma Kei: a standing manga panel on the western knoll, Kei bursting out of its frame. It steps
+  //    through the nine stolen colours and turns on its pole to face whoever is sailing past
   const KEI_COLORS=[0xE5402C,0xFF8A1C,0xFFD400,0x35AD45,0x2F86E8,0x5A46B8,0xA244C8,0xF4F2EA,0x2B2633];
-  let keiScreen,keiSet;
+  let keiPaint,keiPanel,keiSign;
   {
-    const x=-9.6,z=1.6;
-    const g=landmark('chroma',x,z,{hitGeo:new T.BoxGeometry(5.6,7.6,4.2),hitY:3.4,labelY:8.2,focusY:3.2,dist:23,elev:.3,radial:false});
-    g.rotation.y=-2.1;
-    const CASE=0x9A5527,INK=0x17131D,GOLD=0xFFC400,PAPER=0xF6F0DF;
-    g.add(mesh(new T.CylinderGeometry(3,3.2,.45,24),flat(COL.wood),0,.1,0));                               // gym-floor plinth
-    g.add(mesh(new T.CylinderGeometry(2.6,2.6,.06,24),flat(PAPER),0,.35,0));
-    const tv=keiSet=new T.Group();tv.position.y=.38;g.add(tv);
-    [[-1.5,.75],[1.5,.75],[-1.5,-.75],[1.5,-.75]].forEach(([lx,lz])=>{
-      const l=mesh(new T.CylinderGeometry(.16,.09,1.3,7),flat(COL.woodDark),lx,.62,lz);l.rotation.z=lx>0?.16:-.16;tv.add(l);});
-    tv.add(box(4.5,3.1,2.3,CASE,0,2.75,0));
-    tv.add(box(4.2,2.8,.12,INK,0,2.75,1.17));
-    tv.add(box(3,2.4,.1,PAPER,-.48,2.75,1.24));
-    keiScreen=new T.MeshStandardMaterial({color:KEI_COLORS[0],emissive:KEI_COLORS[0],emissiveIntensity:.55,flatShading:true});
-    tv.add(mesh(new T.BoxGeometry(2.6,2,.1),keiScreen,-.48,2.75,1.29));
-    const star=(R,r,n)=>{const p=new T.Shape();for(let i=0;i<n*2;i++){const a=i/n*Math.PI,q=(i%2?r:R)*(i%4?1:1.18);p[i?'lineTo':'moveTo'](Math.cos(a)*q,Math.sin(a)*q);}return new T.ShapeGeometry(p);};
-    tv.add(mesh(star(.86,.42,9),new T.MeshBasicMaterial({color:INK}),-.48,2.75,1.36));                     // the hit
-    tv.add(mesh(star(.72,.36,9),new T.MeshBasicMaterial({color:0xFFFFFF}),-.48,2.75,1.375));
-    tv.add(mesh(star(.4,.2,9),new T.MeshBasicMaterial({color:GOLD}),-.48,2.75,1.39));
-    [3.45,2.65].forEach(y=>{const k=mesh(new T.CylinderGeometry(.3,.3,.18,14),flat(GOLD),1.58,y,1.3);k.rotation.x=Math.PI/2;tv.add(k);tv.add(box(.07,.44,.06,INK,1.58,y,1.41));});
-    [2.02,1.86,1.7].forEach(y=>tv.add(box(.56,.06,.05,0x8F8A9C,1.58,y,1.25)));
-    tv.add(mesh(new T.CylinderGeometry(.35,.5,.25,10),flat(INK),0,4.4,0));
-    [-1,1].forEach(d=>{const e=mesh(new T.CylinderGeometry(.045,.045,2.3,6),flat(0xC9CED6),d*.78,5.35,0);e.rotation.z=-d*.72;tv.add(e);
-      tv.add(mesh(new T.SphereGeometry(.13,8,6),flat(0xC9CED6),d*1.54,6.21,0));});
+    const x=-9.6,z=1.6,INK=0x17131D;
+    const g=landmark('chroma',x,z,{hitGeo:new T.CylinderGeometry(2.5,2.5,7.2,10),hitY:3.4,labelY:6.9,focusY:2.9,dist:23,elev:.3,radial:false});
+    keiSign=g;g.rotation.y=-2.1;
+    // the panel hangs above the highest ground anywhere under it, so the hill never cuts into it
+    let top=-9;for(let r=0;r<=3.3;r+=.3)for(let a=0;a<24;a++)top=Math.max(top,ground(x+Math.cos(a*Math.PI/12)*r,z+Math.sin(a*Math.PI/12)*r));
+    const lift=top-g.position.y+.3;
+    g.add(mesh(new T.CylinderGeometry(.17,.17,lift+1.2,10),flat(INK),0,(lift+1.2)/2-1,0));
+    const p=keiPanel=new T.Group();p.position.y=lift;g.add(p);
+    const quad=q=>{const h=new T.Shape();q.forEach((v,k)=>h[k?'lineTo':'moveTo'](v[0],v[1]));h.closePath();return h;};
+    const OUT=[[-2.3,0],[2.22,.12],[2.4,4.14],[-2.14,3.86]],INNER=[[-2.05,.28],[1.98,.38],[2.12,3.86],[-1.9,3.62]];
+    const slab=new T.ExtrudeGeometry(quad(OUT),{depth:.36,bevelEnabled:false});slab.translate(0,0,-.18);
+    p.add(new T.Mesh(slab,flat(INK)));
+    const paint=c=>new T.MeshBasicMaterial({color:c,toneMapped:false});
+    keiPaint=paint(KEI_COLORS[0]);
+    const art=file=>{const t=new T.TextureLoader().load(file);if(T.SRGBColorSpace)t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;
+      return new T.MeshBasicMaterial({map:t,transparent:true,alphaTest:.04,toneMapped:false});};
+    const bg=new T.Mesh(new T.ShapeGeometry(quad(INNER)),keiPaint);bg.position.z=.2;p.add(bg);
+    p.add(mesh(new T.PlaneGeometry(5.6,5.6),art('img/kei_icon.webp'),0,2.8,.25));
   }
   progress(.6);await nextFrame();
 
@@ -520,11 +515,13 @@ window.PortfolioIsland={async create(S,opts){
       djPanels.forEach((m,i)=>{m.emissiveIntensity=reduce.matches?.9:(i===step?.35+env*2.4:.3);});
       // RAVE.EXE: the chrome donut spins on the blue screen
       if(!reduce.matches)raveDonut.rotation.set(t*1.3,t*.9,0);
-      // Chroma Kei: a new colour every beat of the show, with a thump each time it changes
+      // Chroma Kei: the panel keeps facing the camera, so it is never seen edge-on
+      keiSign.rotation.y=Math.atan2(cam.position.x-island.position.x-keiSign.position.x,cam.position.z-island.position.z-keiSign.position.z);
+      // a new colour every beat of the show, and the panel pops as it lands
       if(!reduce.matches){
-        const n=Math.floor(t/1.6),k=t%1.6,c=KEI_COLORS[n%KEI_COLORS.length],j=Math.exp(-k*5.5);
-        keiScreen.color.setHex(c);keiScreen.emissive.setHex(c);
-        keiSet.rotation.z=.07*j*Math.sin(k*26)*(n%2?1:-1);keiSet.position.y=.38+.16*j*Math.abs(Math.sin(k*13));
+        const n=Math.floor(t/1.6),k=t%1.6,j=Math.exp(-k*5);
+        keiPaint.color.setHex(KEI_COLORS[n%KEI_COLORS.length]);
+        keiPanel.scale.setScalar(1+.07*j*Math.cos(k*15));keiPanel.rotation.z=.03*j*Math.sin(k*18)*(n%2?1:-1);
       }
       if(beam&&!reduce.matches)beam.rotation.y=t*.9;
       clouds.forEach((c,i)=>{
@@ -564,6 +561,13 @@ window.PortfolioIsland={async create(S,opts){
     const minY=(headerEl?headerEl.getBoundingClientRect().bottom:0)+10+12,maxY=H-84;
     const fit=(p,y)=>clamp(y,minY+p.h,Math.max(minY+p.h,maxY));
     const clash=(p,y)=>placed.find(q=>Math.abs(q.x-p.x)<(q.w+p.w)/2+6&&Math.abs(q.y-y)<(q.h+p.h)/2+4);
+    // with Chroma Kei open, a label that would land on the drawing steps aside until the panel closes
+    if(openId==='chroma'){
+      const spot=y=>{pv.copy(LM.chroma.anchor).add(C);pv.y+=y;pv.project(cam);return[(pv.x+1)/2*W,(1-pv.y)/2*H];};
+      const[ax,top]=spot(-.5),[,low]=spot(-6.4),half=(low-top)*.55;
+      for(let i=list.length;i--;){const p=list[i];
+        if(p.b!==pins.chroma&&Math.abs(p.x-ax)<half+p.w/2&&p.y-12>top&&p.y-12-p.h<low){p.b.style.visibility='hidden';list.splice(i,1);}}
+    }
     // nearest pins keep their spot; a pin that would cover another moves just above it, or below it near the header
     list.sort((a,b)=>a.d-b.d);placed.length=0;
     list.forEach(p=>{
