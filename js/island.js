@@ -11,11 +11,11 @@
 (function(){
 'use strict';
 
-const ORDER=['techno','nlp','senti','charts','rave','sunwick'];
+const ORDER=['techno','nlp','senti','charts','rave','chroma'];
 const NAMES={techno:'Techno Blockz',nlp:'NLP for Social Determinants of Health',
-  senti:'Review Sentiment Visualizer',charts:'Recreating Published Charts',rave:'RAVE.EXE',sunwick:'Sunwick'};
+  senti:'Review Sentiment Visualizer',charts:'Recreating Published Charts',rave:'RAVE.EXE',chroma:'Chroma Kei'};
 // short labels for the pins on phones, where the full names don't fit
-const SHORT={techno:'Techno Blockz',nlp:'NLP Research',senti:'Sentiment',charts:'Charts',rave:'RAVE.EXE',sunwick:'Sunwick'};
+const SHORT={techno:'Techno Blockz',nlp:'NLP Research',senti:'Sentiment',charts:'Charts',rave:'RAVE.EXE',chroma:'Chroma Kei'};
 
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -77,8 +77,8 @@ function buildContent(){
   // 5. RAVE.EXE, plus its measured results as stat tiles
   C.rave=projectContent('RAVE.EXE',()=>({stats:[['0.23%','Worst tempo error across 12 test tempos'],['110 ms','To analyze a full 3:36 song']].map(([v,t])=>{
     const m=el('div','metric');m.append(el('b',null,v),el('small',null,t));return m;})}));
-  // 6. Sunwick, with its scale as stat tiles
-  C.sunwick=projectContent('Sunwick',()=>({stats:[['14','Milestones planned, built and playtested'],['25','Hero-versus-boss pairings checked on every build']].map(([v,t])=>{
+  // 6. Chroma Kei, with its scale as stat tiles
+  C.chroma=projectContent('Chroma Kei',()=>({stats:[['9','Rivals, each with their own world, moves and song'],['139','Automated checks in the test run']].map(([v,t])=>{
     const m=el('div','metric');m.append(el('b',null,v),el('small',null,t));return m;})}));
   return C;
 }
@@ -266,30 +266,34 @@ window.PortfolioIsland={async create(S,opts){
     g.add(mesh(new T.CylinderGeometry(.1,.1,1.15,6),flat(COL.ink),-.3,.6,2.4));
     g.add(mesh(new T.CylinderGeometry(.55,.55,.08,10),flat(COL.ink),-.3,.04,2.4));
   }
-  // 6. Sunwick: the game's Beacon on the western knoll. A stepped stone plinth, a brass bowl and a great
-  //    dripping candle whose flame flickers; four little lamps ring it
-  const sunFlames=[];
+  // 6. Chroma Kei: the old television from the game's site on the western knoll. The screen steps through
+  //    the nine stolen colours, and the set jolts as if somebody had just hit it
+  const KEI_COLORS=[0xE5402C,0xFF8A1C,0xFFD400,0x35AD45,0x2F86E8,0x5A46B8,0xA244C8,0xF4F2EA,0x2B2633];
+  let keiScreen,keiSet;
   {
     const x=-9.6,z=1.6;
-    const g=landmark('sunwick',x,z,{hitGeo:new T.CylinderGeometry(2.6,3,8.4,10),hitY:3.4,labelY:8.6,focusY:3.6,dist:24,elev:.34,radial:false});
-    g.rotation.y=-.9;
-    const STONE=0xC9B79A,STONE_D=0xA8977B,BRASS=0xB98A3C,WAX=0xF3E6CF;
-    g.add(mesh(new T.CylinderGeometry(2.3,2.6,.5,8),flat(STONE_D),0,.1,0));
-    g.add(mesh(new T.CylinderGeometry(1.75,2.05,.5,8),flat(STONE),0,.6,0));
-    g.add(mesh(new T.CylinderGeometry(1.05,1.25,1.3,8),flat(STONE_D),0,1.45,0));
-    g.add(mesh(new T.CylinderGeometry(1.55,.9,.55,10),flat(BRASS,{metalness:.5,roughness:.45}),0,2.35,0));  // bowl
-    g.add(mesh(new T.CylinderGeometry(.62,.7,2.8,10),flat(WAX),0,4.0,0));                                  // candle
-    [[.5,.2,3.5],[-.45,.3,4.1],[.12,-.6,3.2],[-.25,-.5,4.6]].forEach(([dx,dz,dy])=>g.add(mesh(new T.CylinderGeometry(.11,.07,.9,6),flat(WAX),dx,dy,dz)));  // drips
-    g.add(mesh(new T.CylinderGeometry(.04,.04,.35,5),flat(COL.ink),0,5.55,0));                             // wick
-    const outer=new T.MeshStandardMaterial({color:0xFFB347,emissive:0xFF8A1F,emissiveIntensity:1.1,flatShading:true,transparent:true,opacity:.9});
-    const inner=new T.MeshStandardMaterial({color:0xFFF3C4,emissive:0xFFE9A0,emissiveIntensity:1.3,flatShading:true});
-    const f1=mesh(new T.ConeGeometry(.42,1.4,7),outer,0,6.35,0),f2=mesh(new T.ConeGeometry(.22,.8,6),inner,0,6.1,0);
-    g.add(f1,f2);sunFlames.push(f1,f2);
-    for(let k=0;k<4;k++){
-      const a=k*Math.PI/2+Math.PI/4,lx=Math.cos(a)*2.9,lz=Math.sin(a)*2.9;
-      g.add(box(.1,1.4,.1,COL.ink,lx,.7,lz));
-      g.add(mesh(new T.OctahedronGeometry(.22,0),flat(0xFFF3C4,{emissive:0xFFB347,emissiveIntensity:.9}),lx,1.55,lz));
-    }
+    const g=landmark('chroma',x,z,{hitGeo:new T.BoxGeometry(5.6,7.6,4.2),hitY:3.4,labelY:8.2,focusY:3.2,dist:23,elev:.3,radial:false});
+    g.rotation.y=-2.1;
+    const CASE=0x9A5527,INK=0x17131D,GOLD=0xFFC400,PAPER=0xF6F0DF;
+    g.add(mesh(new T.CylinderGeometry(3,3.2,.45,24),flat(COL.wood),0,.1,0));                               // gym-floor plinth
+    g.add(mesh(new T.CylinderGeometry(2.6,2.6,.06,24),flat(PAPER),0,.35,0));
+    const tv=keiSet=new T.Group();tv.position.y=.38;g.add(tv);
+    [[-1.5,.75],[1.5,.75],[-1.5,-.75],[1.5,-.75]].forEach(([lx,lz])=>{
+      const l=mesh(new T.CylinderGeometry(.16,.09,1.3,7),flat(COL.woodDark),lx,.62,lz);l.rotation.z=lx>0?.16:-.16;tv.add(l);});
+    tv.add(box(4.5,3.1,2.3,CASE,0,2.75,0));
+    tv.add(box(4.2,2.8,.12,INK,0,2.75,1.17));
+    tv.add(box(3,2.4,.1,PAPER,-.48,2.75,1.24));
+    keiScreen=new T.MeshStandardMaterial({color:KEI_COLORS[0],emissive:KEI_COLORS[0],emissiveIntensity:.55,flatShading:true});
+    tv.add(mesh(new T.BoxGeometry(2.6,2,.1),keiScreen,-.48,2.75,1.29));
+    const star=(R,r,n)=>{const p=new T.Shape();for(let i=0;i<n*2;i++){const a=i/n*Math.PI,q=(i%2?r:R)*(i%4?1:1.18);p[i?'lineTo':'moveTo'](Math.cos(a)*q,Math.sin(a)*q);}return new T.ShapeGeometry(p);};
+    tv.add(mesh(star(.86,.42,9),new T.MeshBasicMaterial({color:INK}),-.48,2.75,1.36));                     // the hit
+    tv.add(mesh(star(.72,.36,9),new T.MeshBasicMaterial({color:0xFFFFFF}),-.48,2.75,1.375));
+    tv.add(mesh(star(.4,.2,9),new T.MeshBasicMaterial({color:GOLD}),-.48,2.75,1.39));
+    [3.45,2.65].forEach(y=>{const k=mesh(new T.CylinderGeometry(.3,.3,.18,14),flat(GOLD),1.58,y,1.3);k.rotation.x=Math.PI/2;tv.add(k);tv.add(box(.07,.44,.06,INK,1.58,y,1.41));});
+    [2.02,1.86,1.7].forEach(y=>tv.add(box(.56,.06,.05,0x8F8A9C,1.58,y,1.25)));
+    tv.add(mesh(new T.CylinderGeometry(.35,.5,.25,10),flat(INK),0,4.4,0));
+    [-1,1].forEach(d=>{const e=mesh(new T.CylinderGeometry(.045,.045,2.3,6),flat(0xC9CED6),d*.78,5.35,0);e.rotation.z=-d*.72;tv.add(e);
+      tv.add(mesh(new T.SphereGeometry(.13,8,6),flat(0xC9CED6),d*1.54,6.21,0));});
   }
   progress(.6);await nextFrame();
 
@@ -516,8 +520,12 @@ window.PortfolioIsland={async create(S,opts){
       djPanels.forEach((m,i)=>{m.emissiveIntensity=reduce.matches?.9:(i===step?.35+env*2.4:.3);});
       // RAVE.EXE: the chrome donut spins on the blue screen
       if(!reduce.matches)raveDonut.rotation.set(t*1.3,t*.9,0);
-      // Sunwick: the Beacon's flame flickers
-      if(!reduce.matches)sunFlames.forEach((m,i)=>{const k=1+.12*Math.sin(t*9.3+i*1.7)+.07*Math.sin(t*15.1+i);m.scale.set(1,k,1);m.rotation.y=t*.6*(i?-1:1);});
+      // Chroma Kei: a new colour every beat of the show, with a thump each time it changes
+      if(!reduce.matches){
+        const n=Math.floor(t/1.6),k=t%1.6,c=KEI_COLORS[n%KEI_COLORS.length],j=Math.exp(-k*5.5);
+        keiScreen.color.setHex(c);keiScreen.emissive.setHex(c);
+        keiSet.rotation.z=.07*j*Math.sin(k*26)*(n%2?1:-1);keiSet.position.y=.38+.16*j*Math.abs(Math.sin(k*13));
+      }
       if(beam&&!reduce.matches)beam.rotation.y=t*.9;
       clouds.forEach((c,i)=>{
         const a=i*.9+t*.006,rr=78+(i%3)*14;
